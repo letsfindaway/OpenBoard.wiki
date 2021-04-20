@@ -25,7 +25,7 @@ The `widget` API provides access to basic properties of a widget. It contains th
   The author of the widget as taken from the widget metadata.
 * `window.widget.authorEmail`<br>
   The author e-mail address of the widget as taken from the widget metadata.
-* `window.widget.authorHraf`<br>
+* `window.widget.authorHref`<br>
   The author web page address of the widget as taken from the widget metadata.
 * `window.widget.version`<br>
   The version of the widget as taken from the widget metadata.
