@@ -11,6 +11,55 @@ The API allows four types of interactions:
 
 There are several API objects providing distinct sets of functions, which are described below. Each API is accessible as a global variable through the `window` object.
 
+### Properties
+
+API properties can be accesses just as variables. Their value reflects the value of the property in the OpenBoard application.
+
+Example:
+
+```javascript
+var width = window.widget.width;
+```
+
+### Signals
+
+Signals are asynchronous events sent from the OpenBoard application to a widget. Currently the APIs don't contain such events.
+
+### Slots
+
+Slots are asynchronous events sent from a widget to the OpenBoard application. They can be triggered by a function invocation.
+
+Example:
+
+```javascript
+window.sankore.setPreference("key", "value");
+window.widget.openURL("https://www.openboard.org");
+```
+
+### Functions
+
+Functions are similar to slots, but return a value. In contrast to the WebKit based widget API, the result is delivered asynchronously. It can be delivered in a callback or a `Promise`.
+
+Examples:
+
+```javascript
+// use callback
+window.sankore.preference("key","default",function(value){
+    // do something with value
+});
+
+// use Promise
+window.sankore.async.preference("key","default").then(value => {
+    // do something with value
+});
+
+// use async/await
+async function myFunc() {
+    var value = await window.sankore.async.preference("key","default");
+    // do something with value
+}
+```
+
 ## The `widget` API
  
 The `widget` API provides access to basic properties of a widget. It contains the following properties:
