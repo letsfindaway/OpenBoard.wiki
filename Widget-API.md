@@ -64,31 +64,40 @@ async function myFunc() {
  
 The `widget` API provides access to basic properties of a widget. It contains the following properties:
 
-* `window.widget.uuid`<br>
-  Instance UUID, return a unique identifier for the widget. This value is guaranteed to be unique and constant for a widget.
-* `window.widget.id`<br>
-  The id of the widget as taken from the widget metadata.
-* `window.widget.name`<br>
-  The name of the widget as taken from the widget metadata.
-* `window.widget.description`<br>
-  The description of the widget as taken from the widget metadata.
-* `window.widget.author`<br>
-  The author of the widget as taken from the widget metadata.
-* `window.widget.authorEmail`<br>
-  The author e-mail address of the widget as taken from the widget metadata.
-* `window.widget.authorHref`<br>
-  The author web page address of the widget as taken from the widget metadata.
-* `window.widget.version`<br>
-  The version of the widget as taken from the widget metadata.
-* `window.widget.width`<br>
-  The actual width of the widget.
-* `window.widget.height`<br>
-  The actual height of the widget.
+#### `window.widget.uuid`
+Instance UUID, return a unique identifier for the widget. This value is guaranteed to be unique and constant for a widget.
+
+#### `window.widget.id`
+The id of the widget as taken from the widget metadata.
+
+#### `window.widget.name`
+The name of the widget as taken from the widget metadata.
+
+#### `window.widget.description`
+The description of the widget as taken from the widget metadata.
+
+#### `window.widget.author`
+The author of the widget as taken from the widget metadata.
+
+#### `window.widget.authorEmail`
+The author e-mail address of the widget as taken from the widget metadata.
+
+#### `window.widget.authorHref`
+The author web page address of the widget as taken from the widget metadata.
+
+#### `window.widget.version`
+The version of the widget as taken from the widget metadata.
+
+#### `window.widget.width`
+The actual width of the widget.
+
+#### `window.widget.height`
+The actual height of the widget.
 
 Additionally it provides the following slot:
 
-* `window.widget.openURL(string)`<br>
-  Open the given URL in the built-in browser.
+#### `window.widget.openURL(string)`
+Open the given URL in the built-in browser.
 
 Just for completeness, there is also an obsolete interface to a preference API available at `window.widget.preferences`. Please use instead the `sankore.preferences` API below.
 
@@ -96,46 +105,75 @@ Just for completeness, there is also an obsolete interface to a preference API a
  
 The `sankore` API provides access to OpenBoard functions and allows interaction between widgets and the OpenBoard application. The `sankore` API is aware of the current scene. So many operations work with the current scene. It contains the following properties:
 
-* `window.sankore.pageCount`<br>
-  The number of pages in the current document.
-* `window.sankore.currentPageNumber`<br>
-  The page number of the current page.
-* `window.sankore.uuid`<br>
-  Deprecated, use `window.widget.uuid` instead.
-* `window.sankore.lang`<br>
-  Returns the language and eventually the country of this locale as a string of the form "language-country" or only "language" if the country is unknown, where language is a lowercase, two-letter ISO 639 language code, and country is an uppercase, two-letter ISO 3166 country code. Some potential values are
-     * en
-     * en-UK
-     * fr
-     * fr-CH
-     * fr-FR.
+#### `window.sankore.pageCount`
+The number of pages in the current document.
+
+#### `window.sankore.currentPageNumber`
+The page number of the current page.
+
+#### `window.sankore.uuid`
+Deprecated, use `window.widget.uuid` instead.
+
+#### `window.sankore.lang`
+Returns the language and eventually the country of this locale as a string of the form "language-country" or only "language" if the country is unknown, where language is a lowercase, two-letter ISO 639 language code, and country is an uppercase, two-letter ISO 3166 country code. Some potential values are
+* en
+* en-UK
+* fr
+* fr-CH
+* fr-FR.
 
 The API provides the following slots for interacting with OpenBoard:
 
-* `window.sankore.setTool(tool)`<br>
-  Set the tool. The parameter is a string indication the tool ("pen", "marker", "arrow", "play", "line").
-* `window.sankore.setPenColor(color)`<br>
-  Set the color of the pen. The parameter is a string indicating an HTML color ("red", "blue", ...), an rgb value ("#FF0000") or a default Uniboard color ("1", "2", "3", "4", "5").
-* `window.sankore.setMarkerColor(color)`<br>
-  Set the color of the marker. The parameter is a string indicating an HTML color ("red", "blue", ...), an rgb value ("#FF0000") or a default Uniboard color ("1", "2", "3", "4", "5").
-* `window.sankore.zoom(factor,x,y)`<br>
-  View based: Zoom the current viewport centered on scene position x/y.
-* `window.sankore.move(dx,dy)`<br>
-  View based: Move the current viewport for dx, dy pixels.
-* `window.sankore.moveTo(x,y)`<br>
-  Scene based: Move the control to position x/y in scene coordinates.
-* `window.sankore.drawLineTo(x,y,width)`<br>
-  Scene based: Draw a line from current pos to x/y in scene coordinates.
-* `window.sankore.eraseLineTo(x,y,width)`<br>
-  Scene based: Erase any line from current pos to x/y in scene coordinates.
-* `window.sankore.clear()`<br>
-  Scene based: Remove all drawings/objects from current scene.
-* `window.sankore.setBackground(isDark,isCrossed)`<br>
-  Scene based: Set the scene background to black/white with crossing or not.
-* `window.sankore.resize(width,height)`<br>
-  Scene based: Resize the container to width/height in scene (DOM) coordinates.
-* `window.sankore.setPreference(key,value)`<br>
-  Widget based: Save a preference for this widget instance. Both key and value are strings.
-* `window.sankore.showMessage(message)`<br>
-  Display a message on the bottom left corner of the board.
+#### `window.sankore.setTool(tool)`
+Set the tool. The parameter is a string indication the tool ("pen", "marker", "arrow", "play", "line").
 
+#### `window.sankore.setPenColor(color)`
+Set the color of the pen. The parameter is a string indicating an HTML color ("red", "blue", ...), an rgb value ("#FF0000") or a default Uniboard color ("1", "2", "3", "4", "5").
+
+#### `window.sankore.setMarkerColor(color)`
+Set the color of the marker. The parameter is a string indicating an HTML color ("red", "blue", ...), an rgb value ("#FF0000") or a default Uniboard color ("1", "2", "3", "4", "5").
+
+#### `window.sankore.zoom(factor,x,y)`
+View based: Zoom the current viewport centered on scene position x/y.
+
+#### `window.sankore.move(dx,dy)`
+View based: Move the current viewport for dx, dy pixels.
+
+#### `window.sankore.moveTo(x,y)`
+Scene based: Move the control to position x/y in scene coordinates.
+
+#### `window.sankore.drawLineTo(x,y,width)`
+Scene based: Draw a line from current pos to x/y in scene coordinates.
+
+#### `window.sankore.eraseLineTo(x,y,width)`
+Scene based: Erase any line from current pos to x/y in scene coordinates.
+
+#### `window.sankore.clear()`
+Scene based: Remove all drawings/objects from current scene.
+
+#### `window.sankore.setBackground(isDark,isCrossed)`
+Scene based: Set the scene background to black/white with crossing or not.
+
+#### `window.sankore.addObject(url,width,height,x,y,isBackground)`
+Scene based: Add any supported objects (pictures/video/widget) centered at scene position x/y. Width and height may be supplied, but are ignored for most object types. If background is true, the object is not selectable and sits in the lowest z position possible
+
+#### `window.sankore.resize(width,height)`
+Scene based: Resize the container to width/height in scene (DOM) coordinates.
+
+#### `window.sankore.setPreference(key,value)`
+Widget based: Save a preference for this widget instance. Both key and value are strings.
+
+#### `window.sankore.showMessage(message)`
+Display a message on the bottom left corner of the board.
+
+#### `window.sankore.centerOn(x,y)`
+Center the scene coordinates within the display port.
+
+#### `window.sankore.addText(text,x,y,height,font,bold,italic)`
+Write some text on the board.
+
+#### `window.sankore.sendFileMetadata(metadata)`
+TBD.
+
+#### `window.sankore.enableDropOnWidget(enable)`
+Inform OpenBoard that the widget supports a drop of an object.
