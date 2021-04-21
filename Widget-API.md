@@ -62,6 +62,8 @@ async function myFunc() {
 
 ## The `widget` API
  
+### Properties
+
 The `widget` API provides access to basic properties of a widget. It contains the following properties:
 
 #### `window.widget.uuid`
@@ -94,6 +96,8 @@ The actual width of the widget.
 #### `window.widget.height`
 The actual height of the widget.
 
+### Slots
+
 Additionally it provides the following slot:
 
 #### `window.widget.openURL(string)`
@@ -103,7 +107,11 @@ Just for completeness, there is also an obsolete interface to a preference API a
 
 ## The `sankore` API
  
-The `sankore` API provides access to OpenBoard functions and allows interaction between widgets and the OpenBoard application. The `sankore` API is aware of the current scene. So many operations work with the current scene. It contains the following properties:
+The `sankore` API provides access to OpenBoard functions and allows interaction between widgets and the OpenBoard application. The `sankore` API is aware of the current scene. So many operations work with the current scene. 
+
+### Properties
+
+It contains the following properties:
 
 #### `window.sankore.pageCount`
 The number of pages in the current document.
@@ -121,6 +129,8 @@ Returns the language and eventually the country of this locale as a string of th
 * fr
 * fr-CH
 * fr-FR.
+
+### Slots
 
 The API provides the following slots for interacting with OpenBoard:
 
@@ -177,3 +187,19 @@ TBD.
 
 #### `window.sankore.enableDropOnWidget(enable)`
 Inform OpenBoard that the widget supports a drop of an object.
+
+### Functions
+
+The `sankore` API contains the following functions:
+
+#### `window.sankore.pageThumbnail(pageNumber)`
+Returns the URL of the thumbnail of a page.
+
+#### `window.sankore.locale()`
+Deprecated. Use the `lang` property instead.
+
+#### `window.sankore.preference(key,default)`
+Returns the value of the given preference or the default if the key does not exist.
+
+#### `window.sankore.preferenceKeys()`
+Returns a list of all preference keys.
