@@ -8,6 +8,19 @@ The context menu allows to navigate in history, to open links in new tabs or to 
 
 The browser has is however still a very simple user interface and lacks much of the functions you might be used from external browsers like bookmark management, auto-completion, etc.
 
+## Web search
+
+The former search entry field is no longer used. Instead a query can directly typed into the URL field. If the content of this field cannot be interpreted as an URL or starts with a question mark `?` a configurable search engine is used to search for that term.
+
+The search engine can be configured in the OpenBoard configuration file:
+
+```
+[Web]
+SearchEngineUrl=https://duckduckgo.com/?q=%1
+```
+
+The placeholder `%1` is replaced by the search term.
+
 # Embedding web content
 
 One of the main reasons to have a built-in web browser within OpenBoard is the ability to take web content and to embed it on OpenBoard pages. This feature has undergone several changes in the past, and as Adobe Flash as the main technology for embeddable content was replaced by HTML5 features, JavaScript and other technologies, it was getting less useful recently.
