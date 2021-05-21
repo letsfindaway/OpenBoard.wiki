@@ -6,7 +6,7 @@ With the switch to `QWebEngine` OpenBoard comes with an up-to-date and fully HTM
 
 The context menu allows to navigate in history, to open links in new tabs or to view the source code of a page or open a web inspector window for debugging.
 
-The browser has is however still a very simple user interface and lacks much of the functions you might be used from external browsers like bookmark management, auto-completion, etc.
+The browser has however still a very simple user interface and lacks much of the functions you might be used from external browsers like bookmark management, auto-completion, etc.
 
 ## Web search
 
