@@ -23,7 +23,11 @@ var width = window.widget.width;
 
 ### Signals
 
-Signals are asynchronous events sent from the OpenBoard application to a widget. Currently the APIs don't contain such events.
+Signals are asynchronous events sent from the OpenBoard application to a widget. To handle a signal, the JavaScript application has to connect a callback, e.g. as follows:
+
+```javascript
+window.widget.onenter.connect(() => { console.log("received onremove"); });
+```
 
 ### Slots
 
@@ -95,6 +99,19 @@ The actual width of the widget.
 
 #### `window.widget.height`
 The actual height of the widget.
+
+### Signals
+
+OpenBoard emits the following signals:
+
+#### `window.widget.onenter`
+Emitted when the mouse cursor enters the area of the widget.
+
+#### `window.widget.onleave`
+Emitted when the mouse cursor leaves the area of the widget.
+
+#### `window.widget.onremove`
+Emitted immediately before the widget is removed from the board.
 
 ### Slots
 
