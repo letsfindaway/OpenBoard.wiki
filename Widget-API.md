@@ -26,7 +26,7 @@ var width = window.widget.width;
 Signals are asynchronous events sent from the OpenBoard application to a widget. To handle a signal, the JavaScript application has to connect a callback, e.g. as follows:
 
 ```javascript
-window.widget.onenter.connect(() => { console.log("received onremove"); });
+window.widget.onenter.connect(() => { console.log("received onenter"); });
 ```
 
 ### Slots
