@@ -45,4 +45,4 @@ For new boards this is not a problem, as the widget applications are all updated
 
 # Browser engine updates
 
-The browser engine is bundled together with the Qt version used to build OpenBoard. Updated versions of Qt will deliver updated web engines. 
+The browser engine is a separate package and can be updated independent of the Qt version used to build OpenBoard. An update mechanism for the web engine independent of the OpenBoard core should be considered.
