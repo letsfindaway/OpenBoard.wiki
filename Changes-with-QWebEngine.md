@@ -25,13 +25,13 @@ The placeholder `%1` is replaced by the search term.
 
 One of the main reasons to have a built-in web browser within OpenBoard is the ability to take web content and to embed it on OpenBoard pages. This feature has undergone several changes in the past, and as Adobe Flash as the main technology for embeddable content was replaced by HTML5 features, JavaScript and other technologies, it was getting less useful recently.
 
-The switch to the new web engine offers the possibility to rework the embedding of web content. We will not offer the following options:
+The switch to the new web engine offers the possibility to rework the embedding of web content. We will now offer the following options:
 
 * Embed a complete web page as widget on an OpenBoard page. This feature did exist before and is unchanged.
-* Embed a screenshot of a complete web page or a selected part of the page. This feature did exist before and is unchanged.
 * Embed a video or audio player from a web page offering oEmbed information (e.g. Youtube, Vimeo and many others).
-* Embed an `<iframe>` from a web page as widget. 
-* Embed an image from a web page.
+* Embed an `<iframe>` from a web page as widget. These three features are combined into a web trap tool, which was formerly capable of extracting Flash animations from a web page. Flash animations are no longer supported.
+* Embed a screenshot of a complete web page or a selected part of the page. This feature did exist before and is unchanged.
+* Embed an image from a web page. This can be achieved by copying the image in the web browser using the context menu and pasting it on the board using `Ctrl-V`.
 
 # Changes with widgets
 
