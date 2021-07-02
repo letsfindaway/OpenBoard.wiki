@@ -228,7 +228,7 @@ The widget API provided with `QWebEngine` is different from the one of `QWebKit`
 OpenBoard provides an automatic upgrade mechanism for that. To make use of this mechanisms developers adapting the widgets to the new API have to follow some simple rules:
 
 * **Update the version**<br>The version number of widgets using the new API should be `2.0` or higher. Previous versions of widgets had version numbers starting with `0.x` or `1.x`. So this increased version number is an indicator to OpenBoard that a widget is already using the new API.
-* **Use unique ids**<br>Previously some interactivities had non-unique id's. When adapting these interactivities assign them a new and unique id. You're free to choose that id, as OpenBoard is recognizing the previous versions of these interactivities by other means than the id.
+* **Use unique ids**<br>Previously some interactivities had non-unique id's. When adapting these interactivities assign them a new and unique id. Proposals are available in `resources/etc/widgets.md5sum` which must match the actual id of the updated `config.xml`. The OpenBoard widget upgrade uses this table to identify these widgets and to map them to updated versions.
 
 When a document is opened, OpenBoard checks the widget version numbers. If it detects a version below `2.0` for a widget which is also in the widget library, then the code of that widget is automatically upgraded to the new version.
 
