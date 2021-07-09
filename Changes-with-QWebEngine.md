@@ -39,9 +39,9 @@ The switch to the new web engine offers the possibility to rework the embedding 
 
 Many of the widgets are small, web-browser-based applications. They have the ability to interact with the board, e.g. to change the pen color (see ColorChooser) or set a background image (see Papier). For these interactions with the board they are using a so-called API. Unfortunately, this API has to change with the introduction of the new web engine.
 
-For new boards this is not a problem, as the widget applications are all updated to work with the new API. Boards created with previous versions of OpenBoard might however be affected of that change. OpenBoard saves a copy of each widget placed on the board in the document directory. For existing boards, this copy might contain versions of the widget using the old API. As some of the API changes are incompatible, some features of these widgets will cease to work.
+For new boards this is not a problem, as the widget applications are all updated to work with the new API. Boards created with previous versions of OpenBoard might however be affected of that change. OpenBoard saves a copy of each widget placed on the board in the document directory. For existing boards, this copy might contain versions of the widget using the old API. 
 
-**Note:** Might it be possible to offer an automatic update function, which replaces these copies with the new versions of the widgets?
+When opening a document the contained widgets are scanned. If OpenBoard comes with an updated version of a widget, then the widget code in the document is replaced by the new version. Any settings are retained.
 
 # Browser engine updates
 
