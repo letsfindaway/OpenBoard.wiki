@@ -147,6 +147,9 @@ Returns the language and eventually the country of this locale as a string of th
 * fr-CH
 * fr-FR.
 
+#### `window.sankore.dropData`
+Set to a short XML document containing details about the dropped file when `enableDropOnWidget` was set to `true` (see below). Shall be used in the drop handler instead or additionally to retrieving this data in the drop event.
+
 ### Slots
 
 The API provides the following slots for interacting with OpenBoard:
@@ -203,7 +206,7 @@ Write some text on the board.
 TBD.
 
 #### `window.sankore.enableDropOnWidget(enable)`
-Inform OpenBoard that the widget supports a drop of an object.
+Inform OpenBoard that the widget supports a drop of an object. Enables the property `dropData`. See above.
 
 ### Functions
 
