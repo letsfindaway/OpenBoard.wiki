@@ -148,7 +148,7 @@ Returns the language and eventually the country of this locale as a string of th
 * fr-FR.
 
 #### `window.sankore.dropData`
-Set to a short XML document containing details about the dropped file when `enableDropOnWidget` was set to `true` (see below). Shall be used in the drop handler instead or additionally to retrieving this data in the drop event.
+Set to a short XML document containing details about the dropped file when `enableDropOnWidget` was called with `processFileDrop` set to `true` (see below). Shall be used in the drop handler instead or additionally to retrieving this data in the drop event.
 
 ### Slots
 
@@ -205,8 +205,8 @@ Write some text on the board.
 #### `window.sankore.sendFileMetadata(metadata)`
 TBD.
 
-#### `window.sankore.enableDropOnWidget(enable)`
-Inform OpenBoard that the widget supports a drop of an object. Enables the property `dropData`. See above.
+#### `window.sankore.enableDropOnWidget(enable,processFileDrop)`
+Inform OpenBoard that the widget supports a drop of an object. Setting `processFileDrop`  to `true` enables the property `dropData`. See above. Default values are `enableDropOnWidget(true,false)`
 
 ### Functions
 
