@@ -130,12 +130,6 @@ The `sankore` API provides access to OpenBoard functions and allows interaction 
 
 It contains the following properties:
 
-#### `window.sankore.pageCount`
-The number of pages in the current document.
-
-#### `window.sankore.currentPageNumber`
-The page number of the current page.
-
 #### `window.sankore.uuid`
 Deprecated, use `window.widget.uuid` instead.
 
@@ -211,6 +205,12 @@ Inform OpenBoard that the widget supports a drop of an object. Setting `processF
 ### Functions
 
 The `sankore` API contains the following functions:
+
+#### `window.sankore.pageCount()`
+The number of pages in the current document.
+
+#### `window.sankore.currentPageNumber()`
+The page number of the current page.
 
 #### `window.sankore.pageThumbnail(pageNumber)`
 Returns the URL of the thumbnail of a page.
