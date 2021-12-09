@@ -16,7 +16,7 @@ The search engine can be configured in the OpenBoard configuration file:
 
 ```
 [Web]
-SearchEngineUrl=https://duckduckgo.com/?q=%1
+SearchEngineUrl=https://www.qwant.com/?q=%1
 ```
 
 The placeholder `%1` is replaced by the search term.
@@ -34,6 +34,71 @@ The switch to the new web engine offers the possibility to rework the embedding 
 * Embed an image from a web page. This can be achieved by copying the image in the web browser using the context menu and pasting it on the board using `Ctrl-V`.
 
 # Changes with widgets
+
+# Configuration keys
+
+The web browser uses a set of configuration keys which can be adapted by the user in the `OpenBoardUser.config` file. The following is the default set taken from `OpenBoard.config`:
+
+```ini
+[Web]
+AlternativeUserAgent="Mozilla/5.0 (%1; %2; rv:91.0) Gecko/20100101 Firefox/91.0"
+AlternativeUserAgentDomains=google.*
+CookieAutoDelete=false
+CookieKeepDomains=
+CookiePolicy=DenyThirdParty
+HistoryLimit=15
+Homepage=http://www.openboard.ch
+PrivateBrowsing=false
+SearchEngineUrl=https://www.qwant.com/?q=%1
+ShowPageImediatelyOnMirroredScreen=false
+UseExternalBrowser=false
+```
+
+In the following we detail the configuration keys.
+
+### AlternativeUserAgent, AlternativeUserAgentDomains
+
+These keys are used to mitigate a problem with web sites not operating properly when the default user agent of the WebEngine is presented to the server. This is especially a problem with the login page to Google services. For domains listed in `AlternativeUserAgentDomains` the standard user agent is replaced by `AlternativeUserAgent`. The placeholders `%1` and `%2` are used to insert the OS info.
+
+Additional domains can be added as a comma separated list.
+
+### CookiePolicy, CookieAutoDelete, CookieKeepDomains
+
+These keys can be used to configure cookie handling. `CookiePolicy` defines the basic polocy for cookie handling and may have the following values:
+
+- DenyAll
+- DenyThirdParty
+- AcceptAll
+
+Additionally cookies can be deleted when OpenBoard is ended by setting `CookieAutoDelete` to `true`. Exceptions from this rule can be specified as a comma separated list in `CookieKeepDomains`. Domains listed here may be
+
+- full domains, which must match literally,
+- domain suffixes starting with a dot `.` which match this domain and any subdomain of that.
+
+### HistoryLimit
+
+This key specifies the number of days to keep a URL in the browser history which is used for URL auto-completion.
+
+### Homepage
+
+Default URL when switching to the web browser for the first time.
+
+### PrivateBrowsing
+
+when this key is set to `true` the WebEngine does not store any persistent data about the current browsing session. This includes the cache, cookies and history.
+
+### SearchEngineUrl
+
+See above.
+
+### ShowPageImediatelyOnMirroredScreen
+
+tbd
+
+### UseExternalBrowser
+
+If set to `true` open URLs in the system browser instead of the integrated browser engine.
+
 
 # Compatibility with previous boards
 
