@@ -14,7 +14,7 @@ The former search entry field is no longer used. Instead a query can directly ty
 
 The search engine can be configured in the OpenBoard configuration file:
 
-```
+```ini
 [Web]
 SearchEngineUrl=https://www.qwant.com/?q=%1
 ```
