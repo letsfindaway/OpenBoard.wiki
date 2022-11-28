@@ -64,7 +64,7 @@ Additional domains can be added as a comma separated list.
 
 ### CookiePolicy, CookieAutoDelete, CookieKeepDomains
 
-These keys can be used to configure cookie handling. `CookiePolicy` defines the basic polocy for cookie handling and may have the following values:
+These keys can be used to configure cookie handling. `CookiePolicy` defines the basic policy for cookie handling and may have the following values:
 
 - DenyAll
 - DenyThirdParty
@@ -89,15 +89,15 @@ when this key is set to `true` the WebEngine does not store any persistent data 
 
 ### SearchEngineUrl
 
-See above.
+See [above](#web-search).
 
 ### ShowPageImediatelyOnMirroredScreen
 
-tbd
+If set to `true`, show the web browser immediately on the display screen (if one is available). When set to `false`, the mirroring has to be enabled by clicking on the "Eye" icon.
 
 ### UseExternalBrowser
 
-If set to `true` open URLs in the system browser instead of the integrated browser engine.
+If set to `true`, open URLs in the system browser instead of the integrated browser engine.
 
 
 # Compatibility with previous boards
