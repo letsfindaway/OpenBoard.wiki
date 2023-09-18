@@ -15,7 +15,7 @@
 - Option to show intermediate grid lines (5mm).
 - Allow startup in Document mode.
 - Mark documents as "Favorites".
-- Option to enable a Seyes ruled background.0
+- Option to enable a Seyes ruled background.
 - Zoom with Ctrl + mouse wheel.
 - Scroll with mouse wheel.
 - Camera widget to add the live image from a camera to the board.
