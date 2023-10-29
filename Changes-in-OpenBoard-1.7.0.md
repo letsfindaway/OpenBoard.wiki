@@ -49,6 +49,6 @@
 
 ## Development
 
-- Add support for ffmpeg-5.
+- Add support for ffmpeg-5 and ffmpeg-6.
 - Add support for Qt 6.
 
