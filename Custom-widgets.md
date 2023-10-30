@@ -4,6 +4,7 @@ I have found the following sources for OpenBoard widgets. Please tell me if you 
 
 - [OpenÉdu](https://www.openedu.fr/)
 - [OpenBoard.at](https://www.openboard.at/)
+- [TeX2Board](https://github.com/obook/TeX2Board)
 
 Widgets are provided for download as a `zip` archive.
 
@@ -14,7 +15,7 @@ OpenBoard looks for widgets in two locations:
 - In a location within the application installation folder.
 - In a location within the user data folder.
 
-Unfortunately the web sites linked above describe the first approach. But this has several drawbacks and is not recommended. It is much better and easier to install it in the user data folder. The advantages are:
+Unfortunately the first two web sites linked above describe the first approach. But this has several drawbacks and is not recommended. It is much better and easier to install it in the user data folder. The advantages are:
 
 - It does not require `root` or administrator privileges.
 - Widgets are kept when OpenBoard is updated.
