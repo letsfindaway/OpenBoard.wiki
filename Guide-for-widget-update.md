@@ -6,7 +6,7 @@ This guide will give you some tips for updating your widgets.
 
 First of all some background: The current 1.6.4 version of OpenBoard as all previous ones is based on `QWebKit` as browser engine, which also runs the widgets. `QWebKit` is however deprecated since years, and the change to the modern, Chrome based `QWebEngine` is required for several reasons:
 
-- QWebKit is obsolete, does not get any security fixes and currently just kept alive here and there to support applications like OpenBoard still relying on this.
+- `QWebKit` is obsolete, does not get any security fixes and currently just kept alive here and there to support applications like OpenBoard still relying on this.
 - Many modern web pages using HTML5 cannot be rendered correctly with `QWebKit`. Users are complaining about that.
 - At some time OpenBoard has to update from Qt 5.15 to Qt 6.2. There is no `QWebKit` available for Qt 6 any more.
 
@@ -24,7 +24,7 @@ Perform the following tasks to update your widget:
   - If your widget already has a unique id: keep it!
   - If your widget used the same id as other widgets: make it unique!
 - Adapt to the asynchronous nature of API functions and signals.<br>See the documentation linked above.
-- Use the property [window.sankore.lang](https://github.com/letsfindaway/OpenBoard/wiki/Widget-API#windowsankorelang) instead of the deprecated [window.sankore.locale()](https://github.com/letsfindaway/OpenBoard/wiki/Widget-API#windowsankorelocale) function.
+- As a special case you may use the property [window.sankore.lang](https://github.com/letsfindaway/OpenBoard/wiki/Widget-API#windowsankorelang) instead of the deprecated [window.sankore.locale()](https://github.com/letsfindaway/OpenBoard/wiki/Widget-API#windowsankorelocale) function.
 
 Please note that updated widgets will no longer run in OpenBoard versions before 1.7.0. 
 
@@ -36,7 +36,7 @@ Note: For the built-in widgets there is an additional widget identification mech
 
 ## Simple Example
 
-As an example for the necessary changes you might have a look at [commit 7020919](https://github.com/OpenBoard-org/OpenBoard/commit/7020919a8b4f1d953c30c4f8821267c3d9d2763d), where I updated Papier.wgt.
+As an example for the necessary changes you might have a look at [commit 7020919](https://github.com/OpenBoard-org/OpenBoard/commit/7020919a8b4f1d953c30c4f8821267c3d9d2763d), where I updated `Papier.wgt`.
 
 Here the required changes were quite small: I had to fix a type mismatch in a parameter, as the new `QWebEngine` is more picky about this, and I had to introduce the `async` and `await` keywords to access the properties. In other cases there were more changes necessary, but this example pretty much shows what it is about.
 
