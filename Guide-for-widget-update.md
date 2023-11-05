@@ -36,9 +36,9 @@ Note: For the built-in widgets there is an additional widget identification mech
 
 ## Simple Example
 
-As an example for the necessary changes you might have a look at [commit 7020919](https://github.com/OpenBoard-org/OpenBoard/commit/7020919a8b4f1d953c30c4f8821267c3d9d2763d), where I updated `Papier.wgt`.
+As an example for the necessary changes you might have a look at [commit 7020919](https://github.com/OpenBoard-org/OpenBoard/commit/7020919a8b4f1d953c30c4f8821267c3d9d2763d), where I updated `Papier.wgt` and `Stopwatch.wgt`.
 
-Here the required changes were quite small: I had to fix a type mismatch in a parameter, as the new `QWebEngine` is more picky about this, and I had to introduce the `async` and `await` keywords to access the properties. In other cases there were more changes necessary, but this example pretty much shows what it is about.
+Here the required changes were quite small: For `Papier.wgt` I had to fix a type mismatch in a parameter, as the new `QWebEngine` is more picky about this. For the `Stopwatch.wgt` and I had to introduce the `async` and `await` keywords to access the properties. In other cases there were more changes necessary, but this example pretty much shows what it is about.
 
 ## Testing your widget
 
