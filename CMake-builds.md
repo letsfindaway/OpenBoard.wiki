@@ -49,35 +49,48 @@ qt6-qt5compat-devel qt6-svg-devel qt6-webchannel-devel qt6-webenginecore-devel
 qt6-webenginewidgets-devel qt6-widgets-devel qt6-xml-devel 
 ```                           
 
-For ffmpeg-4
-
-```
-ffmpeg-4-libavcodec-devel ffmpeg-4-libavdevice-devel ffmpeg-4-libavfilter-devel 
-ffmpeg-4-libavformat-devel ffmpeg-4-libswscale-devel    
-```
-
-Alternatively for ffmpeg-6:
-
-```
-ffmpeg-6-libavcodec-devel ffmpeg-6-libavdevice-devel ffmpeg-6-libavfilter-devel
-ffmpeg-6-libavformat-devel ffmpeg-6-libswscale-devel
-```
-
 Additionally
 
 ```
-libopenssl-1_1-devel
+ffmpeg-4-libavdevice-devel or ffmpeg-6-libavdevice-devel
+libopenssl-1_1-devel or libopenssl-3-devel
 libpoppler-devel
-quazip-devel or quazip-qt6-devel
+quazip-devel or quazip-qt6-devel (depending of Qt version)
 ```
-
 
 ### Configure
 
-In the configuration stage...
+In the configuration stage the dependencies are checked and the build directory is populated. It is recommended to use a separate build directory. In the following we use a directory called `build` in the project directory, but any other directory name and location can be used.
+
+If you have multiple Qt versions installed in parallel, you have to specify which version to use (5 or 6). You also have to specify the prefix for the installation, which should normally be `/usr`:
+
+```sh
+# start in the project directory
+mkdir build
+cmake -S . -B build -DCMAKE_INSTALL_PREFIX:PATH=/usr -DQT_VERSION=5|6
+```
+
+This command sets up all necessary build files in the `build` directory.
 
 ### Build
+
+Now build OpenBoard. Change to the build directory and invoke `cmake`. You may specify the number of parallel build processes to use wit the `-j` parameter:
+
+```sh
+cd build
+cmake --build . [-j<n>]
+```
 
 ### (Optionally) Install
 
 ### Package
+
+To create a DEB or RPM package you may then invoke
+
+```sh
+cpack -G DEB
+
+  or
+
+cpack -G RPM
+```
