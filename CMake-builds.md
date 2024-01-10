@@ -89,8 +89,6 @@ To create a DEB or RPM package you may then invoke
 
 ```sh
 cpack -G DEB
-
   or
-
 cpack -G RPM
 ```
