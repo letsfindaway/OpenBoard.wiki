@@ -44,84 +44,32 @@ Alternatively for Qt6:
 
 ```
 qt6-concurrent-devel qt6-core-devel qt6-dbus-devel qt6-gui-devel                            
-- qt6-multimedia-devel                     
-- qt6-multimediawidgets-devel              
-- qt6-network-devel                        
-- qt6-printsupport-devel                   
-- qt6-qt5compat-devel                      
-- qt6-svg-devel                            
-- qt6-webchannel-devel                     
-- qt6-webenginecore-devel                  
-- qt6-webenginewidgets-devel               
-- qt6-widgets-devel                        
-- qt6-xml-devel 
+qt6-multimedia-devel qt6-multimediawidgets-devel qt6-network-devel qt6-printsupport-devel                   
+qt6-qt5compat-devel qt6-svg-devel qt6-webchannel-devel qt6-webenginecore-devel
+qt6-webenginewidgets-devel qt6-widgets-devel qt6-xml-devel 
 ```                           
 
 For ffmpeg-4
 
-- ffmpeg-4-libavcodec-devel    
-- ffmpeg-4-libavdevice-devel   
-- ffmpeg-4-libavfilter-devel   
-- ffmpeg-4-libavformat-devel   
-- ffmpeg-4-libswscale-devel    
+```
+ffmpeg-4-libavcodec-devel ffmpeg-4-libavdevice-devel ffmpeg-4-libavfilter-devel 
+ffmpeg-4-libavformat-devel ffmpeg-4-libswscale-devel    
+```
 
 Alternatively for ffmpeg-6:
 
-- ffmpeg-6-libavcodec-devel    
-- ffmpeg-6-libavdevice-devel   
-- ffmpeg-6-libavfilter-devel   
-- ffmpeg-6-libavformat-devel   
-- ffmpeg-6-libswscale-devel    
+```
+ffmpeg-6-libavcodec-devel ffmpeg-6-libavdevice-devel ffmpeg-6-libavfilter-devel
+ffmpeg-6-libavformat-devel ffmpeg-6-libswscale-devel
+```
 
 Additionally
 
-- libopenssl-1_1-devel
-- libpoppler-devel
-- quazip-devel or quazip-qt6-devel
-
-
-
-BuildRequires:  cmake(Qt5Concurrent)
-BuildRequires:  cmake(Qt5Core)
-BuildRequires:  cmake(Qt5DBus)
-BuildRequires:  cmake(Qt5Multimedia)
-BuildRequires:  cmake(Qt5MultimediaWidgets)
-BuildRequires:  cmake(Qt5Network)
-BuildRequires:  cmake(Qt5PrintSupport)
-BuildRequires:  cmake(Qt5Svg)
-BuildRequires:  cmake(Qt5UiTools)
-BuildRequires:  cmake(Qt5WebEngineWidgets)
-BuildRequires:  cmake(Qt5Xml)
-BuildRequires:  pkgconfig(libavdevice)
-BuildRequires:  pkgconfig(openssl)
-BuildRequires:  pkgconfig(poppler)
-BuildRequires:  pkgconfig(quazip1-qt5)
-
-
-i+ | libpoppler-qt5-devel                     | Development files for the Poppler Qt5 wrapper library                        | Paket
-i+ | libqt5-linguist-devel                    | Development files for the Qt 5 Linguist tools                                | Paket
-i+ | libqt5-qtbase-common-devel               | Qt 5 Core Development Binärdateien                                           | Paket
-i+ | libqt5-qtdeclarative-devel               | Qt Entwicklungspaket                                                         | Paket
-i+ | libqt5-qtlocation-devel                  | Development files for the Qt5 Location Library                               | Paket
-i+ | libqt5-qtmultimedia-devel                | Development files for the Qt5 Multimedia library                             | Paket
-i+ | libqt5-qtsvg-devel                       | Development files for the Qt5 SVG library                                    | Paket
-i+ | libqt5-qttools-devel                     | Development files for the Qt5 Tools library                                  | Paket
-i+ | libqt5-qtwebchannel-devel                | Development files for the Qt5 WebChannel library                             | Paket
-i+ | libqt5-qtwebengine-devel                 | Development files for the Qt5 WebEngine library                              | Paket
-i+ | libqt5-qtwebsockets-devel                | Development files for the Qt5 WebSockets library                             | Paket
-i+ | libqt5-qtx11extras-devel                 | Development files for the Qt5 X11 Extras library                             | Paket
-i+ | libQt5Concurrent-devel                   | Development files for the Qt5 Concurrent library                             | Paket
-i+ | libQt5Core-devel                         | Development files for the Qt5 core library                                   | Paket
-i+ | libQt5DBus-devel                         | Development files for the Qt5 D-Bus library                                  | Paket
-i+ | libQt5Gui-devel                          | Development files for the Qt5 GUI library                                    | Paket
-i+ | libQt5Network-devel                      | Development files for the Qt5 network library                                | Paket
-i+ | libQt5OpenGL-devel                       | Development files for the Qt5 OpenGL library                                 | Paket
-i+ | libQt5PlatformHeaders-devel              | Qt 5 PlatformHeader                                                          | Paket
-i+ | libQt5PrintSupport-devel                 | Development files for the Qt5 print support library                          | Paket
-i+ | libQt5Sql-devel                          | Development files for the Qt5 SQL library                                    | Paket
-i+ | libQt5Test-devel                         | Development files for the Qt5 testing library                                | Paket
-i+ | libQt5Widgets-devel                      | Development files for the Qt5 widgets library                                | Paket
-i+ | libQt5Xml-devel                          | Development files for the Qt5 XML library                                    | Paket
+```
+libopenssl-1_1-devel
+libpoppler-devel
+quazip-devel or quazip-qt6-devel
+```
 
 
 ### Configure
