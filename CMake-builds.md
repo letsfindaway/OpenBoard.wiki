@@ -9,7 +9,7 @@ Both approaches have their specific purpose.
 
 ### qmake
 
-The `qmake` based build system is tailored to create installable packages for Windows, MacOS and Linux, specifically Ubuntu. The Linux packages install to `/opt/openboard`. If necessary they may contain a bundled version of Qt. This provides some independence of the packages provided by the distribution. The build files may need to be adapted for other distributions than Ubuntu.
+The `qmake` based build system is tailored to create installable packages for Windows, MacOS and Linux, specifically Ubuntu. The Linux packages install to `/opt/openboard`. If necessary they may contain a bundled version of Qt. This provides some independence of the packages provided by the distribution. The build files may however need to be adapted for other distributions than Ubuntu.
 
 ### cmake
 
@@ -100,7 +100,7 @@ mkdir build
 cmake -S . -B build [-G Ninja] -DCMAKE_INSTALL_PREFIX:PATH=/usr [-DQT_VERSION=5|6] [-DCMAKE_BUILD_TYPE=Debug|Release|RelWithDebInfo]
 ```
 
-This command sets up all necessary build files in the `build` directory. The parameter `-G Ninja` selects `ninja` as the build tool, which typically provides faster parallel builds. The build type is used to select a debug of release build with or without debug info. It defaults to a Debug build. If you later want to run OpenBoard without installing it, select a Debug build (see below).
+This command sets up all necessary build files in the `build` directory. The parameter `-G Ninja` selects `ninja` as the build tool, which typically provides faster parallel builds than the default `make`. The build type is used to select a debug or release build with or without debug info. It defaults to a Debug build. If you later want to run OpenBoard without installing it to your system, select a Debug build (see below).
 
 When the Qt version is not specified, the available Qt version is auto-detected. If Qt 5 and Qt 6 are installed simultaneously, Qt 5 is preferred.
 
@@ -124,18 +124,20 @@ To run and test the just compiled OpenBoard you may however install it to a dire
 As an example, we install OpenBoard to `~/Programs/openboard` and run it as follows:
 
 ```sh
-# install OpenBoard to a local directory
+# install OpenBoard to a local directory specified by DESTDIR
 mkdir -p ~/Programs/openboard
 DESTDIR=~/Programs/openboard cmake --install
 
-# run OpenBoard from there
+# run OpenBoard from there and specify the local install directory by OPENBOARD_BASE
 cd ~/Programs/openboard
 OPENBOARD_BASE=. usr/bin/openboard
 ```
 
+Note that this requires a Debug build, because the OPENBOARD_BASE environment variable is not evaluated for Release builds.
+
 ### Package
 
-To create a DEB or RPM package you may then invoke
+For an installable package, you should typically select a Release or RelWithDebInfo build type. You may then invoke
 
 ```sh
 cpack -G DEB
@@ -143,4 +145,4 @@ cpack -G DEB
 cpack -G RPM
 ```
 
-This will create a `.deb` or `.rpm` package, which might then be installed on your computer.
+This will create a `.deb` or `.rpm` package, which can then be installed on your machine.
