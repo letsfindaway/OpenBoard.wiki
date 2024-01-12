@@ -56,7 +56,7 @@ The following build tools are required:
 - pkg-config
 - make or ninja
 
-Each distribution may have different names for the packages providing these dependencies, so we cannot give a complete list of packages to be installed for every case. For some distributions we provide a list of packages on a [separate wiki page](https://github.com/letsfindaway/OpenBoard/wiki/Package-dependencies).
+Each distribution may have different names for the packages providing these dependencies, so we cannot give a complete list of packages to be installed for every case. For some distributions we provide a list of package names on a [separate wiki page](https://github.com/letsfindaway/OpenBoard/wiki/Package-dependencies).
 
 ### Configure
 
