@@ -1,13 +1,13 @@
 ## Build systems for OpenBoard
 
+**Note:** The `cmake` build system is a community contribution and not officially maintained. Please direct any questions, suggestions and bug reports to [letsfindaway](https://github.com/letsfindaway/OpenBoard/issues/new/choose).
+
 OpenBoard comes with two build systems that fulfill different requirements.
 
 - The `qmake` based build system is the standard build used to create the release packages for OpenBoard.
 - The `cmake` based build system supports community builds with an FHS-compliant layout.
 
 Both approaches have their specific purpose.
-
-**Note:** The `cmake` build system is a community contribution and not officially maintained. Please direct any questions, suggestions and bug reports to [letsfindaway](https://github.com/letsfindaway/OpenBoard/issues/new/choose).
 
 ### qmake
 
