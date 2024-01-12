@@ -87,7 +87,7 @@ cmake --build .
 
 ### (Optionally) Install
 
-At this point you may install OpenBoard to your system. However directly installing a self-compiled application without first packaging it is not recommended. Instead we recommend to build a package (see below) and install this using your package manager. This has the advantages that
+At this point you may install OpenBoard to your system. However directly installing a self-compiled application without first packaging it is not recommended. Instead we suggest to build a package (see below) and install that using your package manager. This has the advantages that
 
 - the package manager knows about this package,
 - you can later uninstall the package using the package manager,
