@@ -123,7 +123,7 @@ This will create a `.deb` or `.rpm` package, which can then be installed on your
 
 ## Using QtCreator with cmake builds
 
-You can easily use QtCreator to build and test OpenBoard with a few configurations. The following short instructions assume that you already have configured the basic things of OpenBoard and defined a suitable kit. You also have cloned the OpenBoard repository and checked out the desired branch. Then proceed as follows:
+You can easily use QtCreator to build and test OpenBoard with a few configuration steps. The following short instructions assume that you already have configured the basic things of OpenBoard and defined a suitable kit. You also have cloned the OpenBoard repository and checked out the desired branch. Then proceed as follows:
 
 - Select "Open Project" and select the `CMakeLists.txt` file of OpenBoard.
 - Configure the kits and build types you want. It is recommended to select a Debug build type.
@@ -136,3 +136,5 @@ You can easily use QtCreator to build and test OpenBoard with a few configuratio
 - Scroll down to Run Environment, open details and add a variable `OPENBOARD_BASE` with value `install`.
 
 Then just click on the "Build", "Debug" or "Run" buttons.
+
+This setup not only compiles and runs OpenBoard, but also sets up translations and web applications by creating a local installation in the `install` folder and running OpenBoard pointing to this folder.
