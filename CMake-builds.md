@@ -7,6 +7,8 @@ OpenBoard comes with two build systems that fulfill different requirements.
 
 Both approaches have their specific purpose.
 
+**Note:** The `cmake` build system is a community contribution and not officially maintained. Please direct any questions, suggestions and bug reports to [letsfindaway](https://github.com/letsfindaway/OpenBoard/issues/new/choose).
+
 ### qmake
 
 The `qmake` based build system is tailored to create installable packages for Windows, MacOS and Linux, specifically Ubuntu. The Linux packages install to `/opt/openboard`. If necessary they may contain a bundled version of Qt. This provides some independence of the packages provided by the distribution. The build files may however need to be adapted for other distributions than Ubuntu.
@@ -54,39 +56,7 @@ The following build tools are required:
 - pkg-config
 - make or ninja
 
-Each distribution may have different names for the packages providing these dependencies, so we cannot give a complete list of packages to be installed for every case. For some distributions we provide a list of packages on a separate wiki page.
-
-<!--
-#### openSUSE
-
-For openSUSE you need to install the following dependencies:
-
-For Qt5:
-
-```
-libQt5Concurrent-devel libQt5Core-devel libQt5DBus-devel libQt5Gui-devel
-libQt5Network-devel libQt5PrintSupport-devel libQt5Widgets-devel libQt5Xml-devel
-libqt5-qtmultimedia-devel libqt5-qtsvg-devel libqt5-qtwebchannel-devel libqt5-qtwebengine-devel
-```
-
-Alternatively for Qt6:
-
-```
-qt6-concurrent-devel qt6-core-devel qt6-dbus-devel qt6-gui-devel                            
-qt6-multimedia-devel qt6-multimediawidgets-devel qt6-network-devel qt6-printsupport-devel                   
-qt6-qt5compat-devel qt6-svg-devel qt6-webchannel-devel qt6-webenginecore-devel
-qt6-webenginewidgets-devel qt6-widgets-devel qt6-xml-devel 
-```                           
-
-Additionally
-
-```
-ffmpeg-4-libavdevice-devel or ffmpeg-6-libavdevice-devel
-libopenssl-1_1-devel or libopenssl-3-devel
-libpoppler-devel
-quazip-devel or quazip-qt6-devel (depending of Qt version)
-```
--->
+Each distribution may have different names for the packages providing these dependencies, so we cannot give a complete list of packages to be installed for every case. For some distributions we provide a list of packages on a [separate wiki page](https://github.com/letsfindaway/OpenBoard/wiki/Package-dependencies).
 
 ### Configure
 
