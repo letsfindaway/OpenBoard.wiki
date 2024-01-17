@@ -22,7 +22,7 @@ The `cmake` based build system focuses on Linux only. The package layout is FHS 
 if you want to build OpenBoard for Windows or MacOS, then `qmake` is the way to go. For Linux builds it depends.
 
 - When you are on Ubuntu and want to create the same package layout as the released packages, then also use `qmake`.
-- When you are on any other distribution or want to create a FHS-compliant package, then use `cmake`.
+- When you are on any other distribution or want to create an FHS-compliant package, then use `cmake`.
 
 ## Building OpenBoard with cmake
 
