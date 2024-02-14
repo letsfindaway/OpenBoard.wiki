@@ -90,6 +90,8 @@ The stave lines with border are specified as follows:
 
 Each pattern description has a UUID (line 2). It is followed by a descriptive text in one or several languages. We then have a `linegroup` element describing a group of lines. This group specifies an angle (0 = horizontally) and a spacing (distance between the group of lines). The spacing of 50 means that the specified group is repeated every 50mm. Within the group, we specify 5 lines with an offset of 0, 5, 10, 15 and 20. This are the five lines of one stave. After that, a border is specified. Here we have an indent on the left and the right of 5mm each from the nominal page border. We also specify a line with the border, which draws the lines connecting the 5 stave lines.
 
+### Isometric grid
+
 Another example is the isometric grid:
 
 ```xml
@@ -126,6 +128,8 @@ Another example is the isometric grid:
 ```
 
 Here we have three line groups with one line each. The angles are 30, 90 and 150 degrees and the spacing is 10mm.
+
+### Seyes
 
 The Seyes background uses other features:
 
@@ -228,4 +232,6 @@ This is the beginning of the pattern description for a crossed background with i
 
 - When loading a document page without embedded pattern, the flags are taken from the document. The available patters are searched for a pattern with matching flags.
 - When saving a document, the flags are written as specified in the pattern file. If we're using e.g. the pattern file shown above, previous versions of OpenBoard can interpret these flags.
+
+Of course documents using background patterns not available in previous versions of OpenBoard will just receive a blank background. When they are saved again, the pattern information is lost. There are also compatibility issues with Seyes background: as this is a property not stored in the document but in the user preferences file, OpenBoard cannot distinguish between lines and Seyes just by reading the document.
 
