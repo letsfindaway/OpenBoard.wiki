@@ -76,19 +76,23 @@ The stave lines with border are specified as follows:
             <bg:offset>20</bg:offset>
             <bg:width>1</bg:width>
         </bg:line>
-        <bg:border>
-            <bg:left>5</bg:left>
-            <bg:right>5</bg:right>
+        <bg:stretch>
+            <bg:from>-5</bg:from>
+            <bg:to>-5</bg:to>
             <bg:line>
                 <bg:offset>0</bg:offset>
                 <bg:width>1</bg:width>
             </bg:line>
-        </bg:border>
+        </bg:stretch>
+        <bg:stack>
+            <bg:from>0</bg:from>
+            <bg:to>0</bg:to>
+        </bg:stack>
     </bg:linegroup>
 </bg:background>
 ```
 
-Each pattern description has a UUID (line 2). It is followed by a descriptive text in one or several languages. We then have a `linegroup` element describing a group of lines. This group specifies an angle (0 = horizontally) and a spacing (distance between the group of lines). The spacing of 50 means that the specified group is repeated every 50mm. Within the group, we specify 5 lines with an offset of 0, 5, 10, 15 and 20. This are the five lines of one stave. After that, a border is specified. Here we have an indent on the left and the right of 5mm each from the nominal page border. We also specify a line with the border, which draws the lines connecting the 5 stave lines.
+Each pattern description has a UUID (line 2). It is followed by a descriptive text in one or several languages. We then have a `linegroup` element describing a group of lines. This group specifies an angle (0 = horizontally) and a spacing (distance between the group of lines). The spacing of 50 means that the specified group is repeated every 50mm. Within the group, we specify 5 lines with an offset of 0, 5, 10, 15 and 20. This are the five lines of one stave. After that, a `stretch` is specified. Here we have an indent on the left and the right of 5mm each from the nominal page border. We also specify a line with the border, which draws the lines connecting the 5 stave lines. The `stack` element specifies that the lines should not be stacked outside of the page boundary.
 
 ### Isometric grid
 
@@ -173,10 +177,14 @@ The Seyes background uses other features:
                 <bg:onLight>#996fa8dc</bg:onLight>
             </bg:color>
         </bg:line>
-        <bg:border>
-            <bg:left>0</bg:left>
-            <bg:right>0</bg:right>
-        </bg:border>
+        <bg:stretch>
+            <bg:from>50</bg:from>
+            <bg:to>0</bg:to>
+        </bg:stretch>
+        <bg:stack>
+            <bg:from>0</bg:from>
+            <bg:to>0</bg:to>
+        </bg:stack>
     </bg:linegroup>
     <bg:linegroup>
         <bg:angle>90</bg:angle>
@@ -190,25 +198,37 @@ The Seyes background uses other features:
                 <bg:onLight>#8e7cc3</bg:onLight>
             </bg:color>
         </bg:line>
+        <bg:stretch>
+            <bg:from>0</bg:from>
+            <bg:to>50</bg:to>
+        </bg:stretch>
+        <bg:stack>
+            <bg:from>0</bg:from>
+            <bg:to>0</bg:to>
+        </bg:stack>
     </bg:linegroup>
     <bg:linegroup>
         <bg:angle>90</bg:angle>
         <bg:origin>topleft</bg:origin>
         <bg:line>
-            <bg:offset>20</bg:offset>
+            <bg:offset>0</bg:offset>
             <bg:width>2</bg:width>
             <bg:color>
                 <bg:onDark>#ff0000</bg:onDark>
                 <bg:onLight>#ff0000</bg:onLight>
             </bg:color>
         </bg:line>
+        <bg:stretch>
+            <bg:from>0</bg:from>
+            <bg:to>50</bg:to>
+        </bg:stretch>
     </bg:linegroup>
 </bg:background>
 ```
 
-The first line group describes the horizontal lines. Here each line has a specified color, independent of the color configured in the preferences. Note that each color can have the format `#aarrggbb`, where `aa` is the alpha value of the color. We also specify a border with this line group so that the lines do not stretch endless to the right and left, but we don't use a border line here.
+The first line group describes the horizontal lines. Here each line has a specified color, independent of the color configured in the preferences. Note that each color can have the format `#aarrggbb`, where `aa` is the alpha value of the color. We also specify a `stretch` with this line group so that the lines do not stretch endless to the right and left, but we define a start 50mm before the left page border and end at the right page border.
 
-The second line group is for the vertical lines. The offset shall be computed from the left page border, so we specify an origin of `topleft` here. Origins must always be a corner.
+The second line group is for the vertical lines. The offset shall be computed from the left page border, so we specify an origin of `topleft` here. Origins must always be a corner. Again `stretch` and `stack` is used to limit the extend of the lines.
 
 Finally we have a line group without spacing. This group is therefore not repeated and draws a single vertical red line in the specified distance to the origin.
 
