@@ -49,3 +49,60 @@ zypper install libopenssl-1_1-devel # or libopenssl-3-devel
 zypper install libpoppler-devel
 zypper install quazip-devel # or quazip-qt6-devel (depending of Qt version)
 ```
+
+## Ubuntu, Debian
+
+For Qt5:
+
+```sh
+apt install \
+  qtbase5-dev \
+  qtbase5-dev-tools \
+  qttools5-dev \
+  qttools5-dev-tools \
+  qtmultimedia5-dev \
+  qtwebengine5-dev \
+  libqt5svg5-dev \
+  libqt5multimedia5 \ 
+  libqt5multimediawidgets5 \
+  libqt5network5 \
+  libqt5printsupport5 \
+  libqt5webenginewidgets5 \
+  libqt5xml5
+```
+
+Alternatively for Qt6:
+
+```sh
+apt install \
+  qt6-base-dev \
+  qt6-base-dev-tools \
+  qt6-tools-dev \
+  qt6-tools-dev-tools \
+  qt6-multimedia-dev \
+  qt6-webengine-dev \
+  libqt6svg6-dev \
+  libqt6multimedia6 \
+  libqt6multimediawidgets6 \
+  libqt6network6 \
+  libqt6printsupport6 \
+  libqt6webenginewidgets6 \
+  libqt6xml6 \
+  qml6-module-qtquick3d-spatialaudio
+```                           
+
+Additionally
+
+```sh
+apt install libavcodec58 # or libavcodec59, libavcodec60
+apt install libavcodec-dev
+apt install libavformat58 # or libavformat59, libavformat60,
+apt install libavformat-dev
+apt install libavfilter7 # or libavfilter8, libavfilter9
+apt install libavfilter-dev
+apt install openssl libssl-dev
+apt install libpoppler-dev libpoppler-cpp-dev libpoppler-qt5-dev libpoppler-private-dev
+apt install libquazip5-dev # or libquazip1-qt6-dev (depending of Qt version)
+```
+
+**Note:** For Debian Testing it might be necessary to add `t64` to the Qt packages for network, print support and xml.
