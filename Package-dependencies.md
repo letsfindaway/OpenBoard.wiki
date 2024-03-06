@@ -106,3 +106,10 @@ apt install libquazip5-dev # or libquazip1-qt6-dev (depending of Qt version)
 ```
 
 **Note:** For Debian Testing it might be necessary to add `t64` to the Qt packages for network, print support and xml.
+
+## Arch
+
+For Arch, please see the example PKGBUILD files at
+
+- Qt5: [PKGBUILD for Qt5](https://build.opensuse.org/package/view_file/home:letsfindaway:experimental/OpenBoard/PKGBUILD?expand=1)
+- Qt6: [PKGBUILD for Qt6](https://build.opensuse.org/package/view_file/home:letsfindaway:experimental/OpenBoard-Qt6/PKGBUILD?expand=1)
