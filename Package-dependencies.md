@@ -94,13 +94,9 @@ apt install \
 Additionally
 
 ```sh
-apt install libavcodec58 # or libavcodec59, libavcodec60
-apt install libavcodec-dev
-apt install libavformat58 # or libavformat59, libavformat60,
-apt install libavformat-dev
-apt install libavfilter7 # or libavfilter8, libavfilter9
+apt install build-essentials
 apt install libavfilter-dev
-apt install openssl libssl-dev
+apt install libssl-dev
 apt install libpoppler-dev libpoppler-cpp-dev libpoppler-qt5-dev libpoppler-private-dev
 apt install libquazip5-dev # or libquazip1-qt6-dev (depending of Qt version)
 ```
