@@ -92,7 +92,7 @@ The stave lines with border are specified as follows:
 </bg:background>
 ```
 
-Each pattern description has a UUID (line 2). It is followed by a descriptive text in one or several languages. We then have a `linegroup` element describing a group of lines. This group specifies an angle (0 = horizontally) and a spacing (distance between the group of lines). The spacing of 50 means that the specified group is repeated every 50mm. Within the group, we specify 5 lines with an offset of 0, 5, 10, 15 and 20. This are the five lines of one stave. After that, a `stretch` is specified. Here we have an indent on the left and the right of 5mm each from the nominal page border. We also specify a line with the border, which draws the lines connecting the 5 stave lines. The `stack` element specifies that the lines should not be stacked outside of the page boundary.
+Each pattern description has a UUID (line 2). It is followed by a descriptive text in one or several languages. We then have a `linegroup` element describing a group of lines. This group specifies an angle (0 = horizontally) and a spacing (distance between the group of lines). The spacing of 50 means that the specified group is repeated every 50mm. Within the group, we specify 5 lines with an offset of 0, 5, 10, 15 and 20. This are the five lines of one stave. After that, a `stretch` is specified. Here we have an indent on the left and the right of 5mm each from the nominal page border. We also specify a line within the stretch, which draws the lines connecting the 5 stave lines. The `stack` element specifies that the lines should not be stacked outside of the page boundary.
 
 ### Isometric grid
 
