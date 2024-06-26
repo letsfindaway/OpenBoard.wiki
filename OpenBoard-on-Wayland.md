@@ -26,7 +26,7 @@ But there is an alternative function in the XDG Desktop Portal: ScreenCast. This
 
 But my first tests revealed other problems:
 
-- The application cannot tell the portal which screen to record. Instead a dialog is presented to the user, where it has to select the proper monitor or application for sharing. This dialog is not intuitive for an OpenBoard user and it is likely that the user selects the wrong option.
+- The application cannot tell the portal which screen to record. Instead a dialog is presented to the user, where they have to select the proper monitor or application for sharing. This dialog is not intuitive for an OpenBoard user and it is likely that the user selects the wrong option.
 - At least in my first tests this dialog was somehow hidden behind the mask when I was using it in Desktop mode, so there was no way to interact with the dialog.
 
 ## Consequences
