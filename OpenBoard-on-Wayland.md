@@ -29,6 +29,12 @@ But my first tests revealed other problems:
 - The application cannot tell the portal which screen to record. Instead a dialog is presented to the user, where they have to select the proper monitor or application for sharing. This dialog is not intuitive for an OpenBoard user and it is likely that the user selects the wrong option.
 - At least in my first tests this dialog was somehow hidden behind the mask when I was using it in Desktop mode, so there was no way to interact with the dialog.
 
+## Portal implementations
+
+As already stated above, the XDG Desktop Portal is just a thin layer which relies on implementations provided by the individual desktop environments. When looking at the bug trackers of both Gnome and KDE it seems that there are sill many unresolved problems.
+
+The different implementations also increase the testing effort necessary for OpenBoard. We have to test at least with Gnome and KDE, but probably also with others. I can also imagine that we get bug reports from users using another desktop environment and experience different behavior. This makes life for an application developer not easier.
+
 ## Consequences
 
 In general we have to state that using the XDG Desktop Portal may involve user interactions which cannot be influenced or inhibited by the application. These interactions even depend on the desktop environment. So what can we do?
