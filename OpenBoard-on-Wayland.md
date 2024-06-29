@@ -27,7 +27,8 @@ But there is an alternative function in the XDG Desktop Portal: ScreenCast. This
 But my first tests revealed other problems:
 
 - The application cannot tell the portal which screen to record. Instead a dialog is presented to the user, where they have to select the proper monitor or application for sharing. This dialog is not intuitive for an OpenBoard user and it is likely that the user selects the wrong option.
-- At least in my first tests this dialog was somehow hidden behind the mask when I was using it in Desktop mode, so there was no way to interact with the dialog.
+- At least in my first tests this dialog was somehow hidden behind the mask when I was using it in Desktop mode, so there was no way to interact with the dialog. Further tests revealed that we have to hide the desktop annotation widget before calling `Start` on the ScreenCast portal and show it again afterwards.
+- Sometimes we get a response from the `SelectSources` call, sometimes we don't. FlameShot already has a comment on that (_Hahaha, ist true und geht nicht_). Have to work on that - or try some workarounds.
 
 ## Portal implementations
 
