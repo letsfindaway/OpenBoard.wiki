@@ -42,3 +42,4 @@ In general we have to state that using the XDG Desktop Portal may involve user i
 
 - We can try to explain to the user what they have to do when such a dialog pops up. Still, these dialogs are problematic for the user experience.
 - We can remove functions from OpenBoard which require these things. This would especially be screen mirroring in Desktop mode and the Podcast function.
+- We should further investigate what "persistence" means for such a selection. The documentation is not clear about that. At least it can be for one session, so the user only has to do that once after OpenBoard was started.
