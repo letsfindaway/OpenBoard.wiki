@@ -27,8 +27,10 @@ But there is an alternative function in the XDG Desktop Portal: ScreenCast. This
 But my first tests revealed other problems:
 
 - The application cannot tell the portal which screen to record. Instead a dialog is presented to the user, where they have to select the proper monitor or application for sharing. This dialog is not intuitive for an OpenBoard user and it is likely that the user selects the wrong option.
-- At least in my first tests this dialog was somehow hidden behind the mask when I was using it in Desktop mode, so there was no way to interact with the dialog. Further tests revealed that we have to hide the desktop annotation widget before calling `Start` on the ScreenCast portal and show it again afterwards.
-- Sometimes we get a response from the `SelectSources` call, sometimes we don't. FlameShot already has a comment on that (_Hahaha, ist true und geht nicht_). Have to work on that - or try some workarounds.
+- At least in my first tests this dialog was somehow hidden behind the mask when I was using it in Desktop mode, so there was no way to interact with the dialog. Further tests revealed that we have to hide the desktop annotation widget before calling `Start` on the ScreenCast portal and show it again afterwards.<br>
+**Edit** Problem solved as described.
+- Sometimes we get a response from the `SelectSources` call, sometimes we don't. FlameShot already has a comment on that (_Hahaha, ist true und geht nicht_). Have to work on that - or try some workarounds.<br>
+**Edit** Problem was that the responses arrived faster than we could connect to the DBus to listen for them. Solution is to connect to the DBus and listen for the response before we make the call. This is possible as we can anticipate the path of the response.
 
 ## Portal implementations
 
@@ -42,4 +44,6 @@ In general we have to state that using the XDG Desktop Portal may involve user i
 
 - We can try to explain to the user what they have to do when such a dialog pops up. Still, these dialogs are problematic for the user experience.
 - We can remove functions from OpenBoard which require these things. This would especially be screen mirroring in Desktop mode and the Podcast function.
-- We should further investigate what "persistence" means for such a selection. The documentation is not clear about that. At least it can be for one session, so the user only has to do that once after OpenBoard was started.
+- We should further investigate what "persistence" means for such a selection. The documentation is not clear about that. At least it can be for one session, so the user only has to do that once after OpenBoard was started.<br>
+**Edit** In a screencast session we get a token which can be used in the next session to skip the dialog providing the screen configuration has not changed. I think this provides a good enough user experience.
+- We should shift from `ffmpeg` to `GStreamer` for the podcast feature. We already have to use `GStreamer` for Desktop mode screen mirroring, so it is logical to use that for podcast, too. And in fact, a `UBGstVideoEncoder` is much less code than the current `UBFFmpegVideoEncoder`, as `GStreamer` provides a slightly higher level API, but still with full control over the encoding process.
