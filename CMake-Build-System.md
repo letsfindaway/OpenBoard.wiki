@@ -100,7 +100,7 @@ As an example, we install OpenBoard to `~/Programs/openboard` and run it as foll
 ```sh
 # install OpenBoard to a local directory specified by DESTDIR
 mkdir -p ~/Programs/openboard
-DESTDIR=~/Programs/openboard cmake --install
+DESTDIR=~/Programs/openboard cmake --install .
 
 # run OpenBoard from there and specify the local install directory by OPENBOARD_BASE
 cd ~/Programs/openboard
