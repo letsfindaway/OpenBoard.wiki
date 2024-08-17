@@ -28,12 +28,14 @@ zypper install \
   qt6-core-devel \
   qt6-dbus-devel \
   qt6-gui-devel \
+  qt6-linguist-devel \
   qt6-multimedia-devel \
   qt6-multimediawidgets-devel \
   qt6-network-devel \
   qt6-printsupport-devel \
   qt6-qt5compat-devel \
   qt6-svg-devel \
+  qt6-uitools-devel \
   qt6-webchannel-devel \
   qt6-webenginecore-devel \
   qt6-webenginewidgets-devel \
