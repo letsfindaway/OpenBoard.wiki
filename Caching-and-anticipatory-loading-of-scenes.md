@@ -50,6 +50,7 @@ After merging the ["lazy loading" PR](https://github.com/OpenBoard-org/OpenBoard
 - When creating an image item, the data is read on the main thread during such a step.
 - The scene cache is limited to a number of scenes.
 - The PDF render cache is not limited and lives as long as the document is referenced by any scene.
+- The previous, next and next but one page is loaded in advance.
 
 ## Room for improvement
 
@@ -61,3 +62,5 @@ I see the following places which could be improved:
   - Load the image data (separate thread).
   - Create the graphical image item and place it on the scene (main thread).
 - Use a memory limit for both the scene cache and the PDF render cache, so that cached data is not dropped on a computer with reasonable amount of memory.
+- Create a strategy for which pages to delete based on what users typically do.
+- Load as many pages from the current document in advance as possible.
