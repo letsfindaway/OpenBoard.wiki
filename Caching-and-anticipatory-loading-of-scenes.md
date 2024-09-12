@@ -40,3 +40,24 @@ Creation of graphical items for a scene and rendering of PDF pages are the most 
 - Rendered PDF pages are cached in `XPDFRenderer`. There is one renderer per PDF document. Here all rendered pages from that PDF document are cached, probably in several resolutions. The cache is only cleared if no more scene references this PDF document and the renderer is destroyed.
 
 None of the caches check for a memory limit.
+
+## Current status
+
+After merging the ["lazy loading" PR](https://github.com/OpenBoard-org/OpenBoard/pull/941), the situation is as follows:
+
+- The SVG files are read on the main thread. Before merging this PR, this was done in a separate thread, but the returned data was dropped and read again in the main thread. Therefore this code was removed.
+- The graphical items are created one by one in small steps on the main thread in the background.
+- When creating an image item, the data is read on the main thread during such a step.
+- The scene cache is limited to a number of scenes.
+- The PDF render cache is not limited and lives as long as the document is referenced by any scene.
+
+## Room for improvement
+
+I see the following places which could be improved:
+
+- Read the SVG file in another thread (reactivate the previous code), but use the resulting data.
+- Split the step of creating an image item into pieces:
+  - Read the SVG element and locate the referenced image file (main thread).
+  - Load the image data (separate thread).
+  - Create the graphical image item and place it on the scene (main thread).
+- Use a memory limit for both the scene cache and the PDF render cache, so that cached data is not dropped on a computer with reasonable amount of memory.
