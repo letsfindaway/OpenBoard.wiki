@@ -63,4 +63,4 @@ I see the following places which could be improved:
   - Create the graphical image item and place it on the scene (main thread).
 - Use a memory limit for both the scene cache and the PDF render cache, so that cached data is not dropped on a computer with reasonable amount of memory.
 - Create a strategy for which pages to delete based on what users typically do.
-- Load as many pages from the current document in advance as possible.
+- Create a strategy for which pages to load in advance  based on what users typically do.
