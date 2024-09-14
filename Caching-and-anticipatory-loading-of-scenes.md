@@ -64,3 +64,32 @@ I see the following places which could be improved:
 - Use a memory limit for both the scene cache and the PDF render cache, so that cached data is not dropped on a computer with reasonable amount of memory.
 - Create a strategy for which pages to delete based on what users typically do.
 - Create a strategy for which pages to load in advance  based on what users typically do.
+
+## Caching strategies (ideas)
+
+### Loading
+
+The following non-exhaustive list of ideas might also be combined.
+
+- Load neighbored pages.
+- Load everything in the currently open document.
+- Keep a persistent history of recently opened pages and load those, plus adjacent pages.
+  - consider a page "opened" only if it is selected for at least a few seconds.
+- Let the user preselect pages for loading in document mode.
+- Let the user preselect documents for loading in document mode.
+- Load pages whose thumbnails are currently visible in the thumbnail sidebar.
+
+### Unloading
+
+The only reason for unloading is memory. We should definitely avoid swapping.
+
+- Use the ratio `available / total` as limit.
+- Unload heaviest pages first.
+- Unload least recently used pages first.
+- Make some combination of these two by calculating a score based on age (how long not used) and size.
+- When leaving a document, mark pages which have never been used and unload them first.
+- When unloading a page, also clear the associated PDF rendering cache entry.
+- Make some educated guess for memory usage.
+  - For PDF renderings, use the `QImage::sizeInBytes()` to calculate memory usage.
+  - For a graphics scene, use a heuristic formula based on the number of strokes and the size of images to calculate memory usage.
+  - Update these numbers when leaving a page.
