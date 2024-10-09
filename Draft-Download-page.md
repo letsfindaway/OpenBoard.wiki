@@ -12,7 +12,7 @@ Official packages are provided for Windows, MacOS and Debian Linux.
 
 Additionally, community driven packages are available for the following Linux distributions and versions:
 
-[![Static Badge](https://img.shields.io/badge/Ubuntu%2022.04-3ec12f?style=for-the-badge)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_22.04/amd64/openboard_1.7.1-0_amd64.deb)
+[![Static Badge](https://img.shields.io/badge/Ubuntu%2022.04-3ec12f?style=for-the-badge&logo=ubuntu)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_22.04/amd64/openboard_1.7.1-0_amd64.deb)
 
 [![Static Badge](https://img.shields.io/badge/Ubuntu%2024.04-3ec12f?style=for-the-badge)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_24.04/amd64/openboard_1.7.1-0_amd64.deb)
 
