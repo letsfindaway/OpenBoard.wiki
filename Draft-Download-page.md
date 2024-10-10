@@ -38,3 +38,5 @@ The following Linux distributions provide current packages shortly after release
 
 - Arch Linux on AUR (thanks to [@fsiegert](https://github.com/fsiegert) and [@Vekhir](https://github.com/Vekhir)).
 - openSUSE Leap and Tumbleweed (thanks to [@letsfindaway](https://github.com/letsfindaway)).
+
+For these distributions it is recommended to install OpenBoard from the distribution repositories.
