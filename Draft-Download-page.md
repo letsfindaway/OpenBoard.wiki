@@ -14,15 +14,17 @@ Official packages and installers are provided for Windows, MacOS and Debian Linu
 
 Additionally, community driven packages are available for the following Linux distributions and versions (thanks to [@letsfindaway](https://github.com/letsfindaway)):
 
-[![Static Badge](https://img.shields.io/badge/Ubuntu%2022.04-287c1e?style=for-the-badge&logo=ubuntu&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_22.04/amd64/openboard_1.7.1-0_amd64.deb)
+[![Static Badge](https://img.shields.io/badge/Ubuntu%2022.04-287c1e?style=for-the-badge&logo=ubuntu&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_22.04/amd64/openboard_1.7.2-0_amd64.deb)
 
-[![Static Badge](https://img.shields.io/badge/Ubuntu%2024.04-287c1e?style=for-the-badge&logo=ubuntu&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_24.04/amd64/openboard_1.7.1-0_amd64.deb)
+[![Static Badge](https://img.shields.io/badge/Ubuntu%2024.04-287c1e?style=for-the-badge&logo=ubuntu&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_24.04/amd64/openboard_1.7.2-0_amd64.deb)
 
-[![Static Badge](https://img.shields.io/badge/Debian%2011-287c1e?style=for-the-badge&logo=debian&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/Debian_11/amd64/openboard_1.7.1-0_amd64.deb)
+[![Static Badge](https://img.shields.io/badge/Ubuntu%2024.10-287c1e?style=for-the-badge&logo=ubuntu&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_24.10/amd64/openboard_1.7.2-0_amd64.deb)
 
-[![Static Badge](https://img.shields.io/badge/Debian%20Unstable-287c1e?style=for-the-badge&logo=debian&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/Debian_Unstable/amd64/openboard_1.7.1-0_amd64.deb)
+[![Static Badge](https://img.shields.io/badge/Debian%2011-287c1e?style=for-the-badge&logo=debian&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/Debian_11/amd64/openboard_1.7.2-0_amd64.deb)
 
-[![Static Badge](https://img.shields.io/badge/Debian%20Testing-287c1e?style=for-the-badge&logo=debian&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/Debian_Testing/amd64/openboard_1.7.1-0_amd64.deb)
+[![Static Badge](https://img.shields.io/badge/Debian%20Unstable-287c1e?style=for-the-badge&logo=debian&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/Debian_Unstable/amd64/openboard_1.7.2-0_amd64.deb)
+
+[![Static Badge](https://img.shields.io/badge/Debian%20Testing-287c1e?style=for-the-badge&logo=debian&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/Debian_Testing/amd64/openboard_1.7.2-0_amd64.deb)
 
 Note that there are also `openboard` packages in the official repositories of Ubuntu and Debian. However, the versions of those packages are lagging well behind the current status.
 
