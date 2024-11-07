@@ -35,4 +35,4 @@ The `UBThumbnailItem` provides the graphic item representing a thumbnail. It is 
 
 This is an abstract class with two concrete derived classes for Document and Board mode. It provides information about the width of thumbnails, the margins and spacing and the arrangement in rows and columns. Instances of the concrete derived classes are attached to the `UBBoardThumbnailsView` resp. `UBDocumentThumbnailsView`.
 
-When the `UBThumbnailScene` is asked to arrange the thumbnails, it checks which view is currently visible and uses the thumbnail arranger attached to that class.
+When the `UBThumbnailScene` is asked to arrange the thumbnails, it checks which view is currently visible and uses the thumbnail arranger attached to that class. Arranging 2000 thumbnails needs 50ms on my computer, so it is not a heavy task.
