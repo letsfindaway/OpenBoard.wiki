@@ -19,11 +19,13 @@ A `UBDocument` instance is heavier and is created when a document is opened, i.e
 
 ## UBThumbnailScene
 
-This class is the scene on which all thumbnail items exist. It can create thumbnail items from the thumbnail files of a document or from a board scene. When creating a new `UBDocument` instance, also the `UBThumbnailScene` is created and loading of thumbnails from the files in the document is started in the background without blocking user interactions.
+This class is the scene on which all thumbnail items exist. It can create thumbnail items from the thumbnail files of a document or from a board scene. When creating a new `UBDocument` instance, also the `UBThumbnailScene` is created and loading of thumbnails from the files in the document is started in the background without blocking user interactions. This means that you can start working with (the first pages of) a document immediately, even if not all page thumbnails are loaded.
 
 The same thumbnail scene can be attached to the Board thumbnail view and the Document thumbnail view, so both views share the same scene and thumbnails in both views are always synchronized.
 
 The `UBThumbnailScene` takes care of arranging the thumbnails depending on the currently visible view. See `UBThumbnailArranger` below.
+
+If `UBDocument` is cached, then also the related thumbnail scene is cached allowing to switch to a cached document instantaneously.
 
 ## UBThumbnailItem
 
