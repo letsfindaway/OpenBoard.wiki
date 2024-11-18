@@ -14,7 +14,7 @@ Official packages and installers are provided for Windows, MacOS and Debian Linu
 
 Additionally, community driven packages are available for the following Linux distributions and versions (thanks to [@letsfindaway](https://github.com/letsfindaway)):
 
-[![Static Badge](https://img.shields.io/badge/Ubuntu%2022.04-287c1e?style=for-the-badge&logo=ubuntu&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_22.04/amd64/openboard_1.7.2-0_amd64.deb)
+[![Static Badge](https://img.shields.io/badge/Ubuntu%2022.04-287c1e?style=for-the-badge&logo=ubuntu&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_22.04/amd64/openboard_1.7.2-1_amd64.deb)
 
 [![Static Badge](https://img.shields.io/badge/Ubuntu%2024.04-287c1e?style=for-the-badge&logo=ubuntu&logoColor=white)](https://download.opensuse.org/repositories/home:/letsfindaway:/release/xUbuntu_24.04/amd64/openboard_1.7.2-1_amd64.deb)
 
