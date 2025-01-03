@@ -1,4 +1,4 @@
-Thumbnail handling is currently quite complicated and scattered around many places. Board and Document keep their own thumbnails and it is a huge effort to synchronize them. This article describe the new architecture I'm currently implementing. The main ideas are:
+Thumbnail handling is currently quite complicated and scattered around many places. Board and Document keep their own thumbnails and it is a huge effort to synchronize them. This article describes the new architecture I'm currently implementing. The main ideas are:
 
 - Use the same thumbnail items and the same thumbnail scene for Board and Document mode. Thumbnails are just rearranged depending on the mode.
 - Create a `UBDocument` class for page handling. This class has functions for creating, deleting, moving and copying of pages. It takes care to call the proper functions on the `UBPersistenceManager` and to manage the thumbnail items. All other code shall only use these functions.
@@ -13,7 +13,7 @@ The current implementation lacks a `UBDocument` class. Therefore document handli
 A `UBDocument` instance is heavier and is created when a document is opened, i.e. either selected in Document mode or used as active document in Board mode. 
 
 - It provides functions to manipulate a document, i.e. to create or delete pages, to copy or move them. These functions use the `UBPersistenceMamnager` to do the necessary operations on disk, but also take care about the related thumbnails.
-- It owns a scene with the thumbnails of all pages of the document. See UBThumbnailScene` below.
+- It owns a scene with the thumbnails of all pages of the document. See `UBThumbnailScene` below.
 - Instances of `UBDocument` can easily be created from the `UBDocumentProxy`.
 - A caching mechanism outside of that class can be used to cache instances of this class, which makes switching between documents very fast.
 
