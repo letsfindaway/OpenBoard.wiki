@@ -125,7 +125,7 @@ Support for the CFF file format has been removed from OpenBoard. It was broken a
 This section provides additional implementation details to help developers understand the code structure.
 ### UBToc and the role of UBDocument and UBPersistenceManager
 
-The table of contents is stored in a small class `UBToc`. This class provides read and write access to the entries, as well as the ability to load and save the table of contents to disk using the associated class, `UBTocSerializer`.
+The table of contents is stored in a small class `UBToc`. This class provides read and write access to the entries, as well as the ability to load and save the table of contents to disk using the associated class, `UBTocSerializer`. `UBToc` and `UBTocSerializer` have been designed so that page properties added in the future can be read and written and will not be lost if they are edited by a previous version of OpenBoard.
 
 A `UBDocument` owns an instance of `UBToc`. When a `UBDocument` is created, the associated `UBToc` instance is also created and, if possible, loaded from disk. All functions of the `UBDocument` use the page index as a parameter when accessing a specific page of the document. These functions use the TOC to translate the page index to a page ID before accessing the `UBPersistenceManager`.
 
