@@ -157,7 +157,7 @@ The scanner plays an important role here. If we doubt the accuracy of the TOC, w
 
 As discussed in https://github.com/letsfindaway/OpenBoard/issues/198, OpenBoard employed various implementations for copying scenes in different scenarios. With the introduction of the TOC, it became essential that this only happen in one function located in the `UBDocument`, ensuring that the TOC is in sync with the document.
 
-In the above-linked issue, we also began discussing whether to keep or change UUIDs when copying a scene. The most important outcome of this discussion was the introduction of the `UBMediaAsset` and the differentiation between item UUID and asset UUID as explained above.
+In the above-linked issue, we also began discussing whether to keep or change UUIDs when copying a scene. The most important outcome of this discussion was the introduction of the `UBMediaAsset` and the differentiation between item UUID and asset UUID as [explained above](#asset-uuid-and-item-uuid).
 
 We now have a single function, `UBDocument::copyPage()`, which can copy a page within a document or between documents. This function creates a new UUID for the copied scene, but leaves all other UUIDs intact:
 
