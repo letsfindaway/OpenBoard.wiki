@@ -20,7 +20,7 @@ Ideas for future use of the TOC include using named pages instead of page number
 
 A table of contents (TOC) is a list that stores information about each page. It currently contains:
 
-- the page ID for each page, which is used to derive the file name (see below);
+- the page ID for each page, which is used to derive the file name ([see below](#page-index-and-page-id));
 - the UUID of the scene;
 - a list of assets referenced by that scene.
 
@@ -50,7 +50,7 @@ The scanning algorithm is designed to cope with missing or mismatched TOCs. The 
 - Load the TOC if it exists.
 - Create a set of all scene UUIDs -> `tocSceneUuids`.
 - Create a directory listing and scan through the pages, starting with the lowest page number and counting up. Do not stop on gaps.
-- Load the scenes and check the media assets (i.e., items that reference a media file or directory). See below for a more detailed description of media assets.
+- Load the scenes and check the media assets (i.e., items that reference a media file or directory). [See below](#media-assets) for a more detailed description of media assets.
 - Check the media asset UUIDs. If it is not an SHA-1-based UUIDv5, copy the asset file and create a UUIDv5 from the media asset. Use the new UUIDv5 for the item. Mark the scene as modified.
 - Check whether the `tocSceneUuids` already contains this scene.
 - If so, locate and update the TOC entry. Otherwise add the file ID, scene UUID, and asset list to the TOC after the last processed TOC entry or at the beginning, if no entry was processed before.
