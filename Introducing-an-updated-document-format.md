@@ -61,6 +61,34 @@ The scanning algorithm is designed to cope with missing or mismatched TOCs. The 
 
 The TOC is now in sync with the files in the document.
 
+### Two-phase scanning
+
+To improve performance and to reduce delays when selecting or opening documents we split the scanning process into two phases.
+
+* Phase 1 involves scanning the scene UUIDs and occurs when a document is selected in Document mode or when an instance of `UBDocument` is created by another action.
+* Phase 2 involves reading the scenes and scanning for media assets. Here, we also perform the conversion to UUIDv5, if necessary. Phase 2 begins in the background when a document is opened.
+
+To avoid blocking for indefinite periods of time, all disk I/O is moved out of the main thread. Note that opening a file on a network drive may take much longer than reading the actual data. Since we have to read a potentially large number of files, it is beneficial to move this process out of the main thread and process several files in parallel on multiple threads.
+
+#### Phase 1
+
+The execution mode of this phase depends on the existence of a TOC and the document version.
+
+- If no TOC exists, then we can start this phase in the background. Using the `UBBackgroundLoader` we read the first few bytes of each scene, scan for the scene UUID and store it in the TOC.
+- If a TOC exists but the document version is below 4.9.0, the document was modified by an earlier version of OpenBoard, so we must synchronize the TOC information with the scene files on disk. This process must finish before we can start loading the thumbnails.
+
+During Phase 1, we check the version of each scene. If the scene's version is below 4.9.0 and there is an associated TOC entry, we invalidate the asset information for that scene to force an update in Phase 2.
+
+#### Phase 2
+
+During this phase, we create or update information about assets referenced by scenes. While this phase is not essential for working with the document, it is necessary to detect and delete unreferenced asset files. As we go through the scenes, we perform the following checks:
+
+- We check the table of contents (TOC) to create a list of scenes for which no asset information is available.
+- Then, we start loading the scene files in the background using the UBBackgroundLoader.
+- As each scene file loads, we create the scene on the main thread.
+- Once loading is finished, we review the media asset items of that scene. If the asset UUID is not a UUIDv5, we create a UUIDv5 from the asset file content. Then, we copy the file and update the item accordingly.
+- If the scene was modified, it is persisted again in the background.
+
 ## Document version
 
 To distinguish the new document format from the previous one, we changed the version number of the document from 4.8.0 to 4.9.0. This number is written in the document's RDF metadata, as well as in each scene. When opening a document, we can check the version number to see if the document requires special handling.
@@ -105,7 +133,7 @@ The UUID is then used to determine the asset file's name. This has the following
 
 The table of contents (TOC) now allows us to identify media asset files that are not referenced by any page in the document. We just have to scan through the media asset folders. We check to see if each file or directory is listed in the TOC. If not, we can safely delete the asset.
 
-This cleanup only occurs after a scan or when the document is closed, i.e., when the corresponding UBDocument instance is deleted. Therefore, assets belonging to an item that was recently deleted are retained in case the user undoes the deletion.
+This cleanup only occurs after a scan or when the document is closed, i.e., when the corresponding `UBDocument` instance is deleted. It only occurs when asset information is complete and available for all scenes. Therefore, assets belonging to an item that was recently deleted are retained in case the user undoes the deletion.
 
 ### Asset UUID and item UUID
 
