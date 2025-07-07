@@ -1,10 +1,10 @@
-The table-of-contents pull request is a major work consisting of 13 commits, adding or changing 2390 lines of code and touching 102 files. This documentation shall describe the work done in the individual commits.
+The table-of-contents pull request is a significant undertaking consisting of 13 commits that add or change 2,390 lines of code and affect 102 files. This documentation will describe the work done in each commit.
 
 ## [refactor: let items know their media assets](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/b90a49c949e7f3dc4ec95fa66b660df6a6fdfafa)
 
-Currently the relative dependencies to the media asset files are not known by the graphics items. Instead the scene has functions to derive that information depending on the item type. This commit moves the knowledge about media asset files to the items themselves, making it much easier to manage media assets.
+Currently, the graphics items do not know the relative dependencies to the media asset files. Instead, the scene has functions that derive that information depending on the item type. This commit moves the knowledge about media asset files to the items themselves, making media asset management much easier.
 
-Media asset items are graphic items, which have one or more backing files. The following is a list of all classes, which are media asset items:
+Media asset items are graphic items that have one or more backing files. The following is a list of all media asset item classes:
 
 - `UBGraphicsMediaItem` with the derived classes `UBGraphicsAudioItem` and `UBGraphicsVideoItem`
 - `UBGraphicsPDFItem`
@@ -12,122 +12,122 @@ Media asset items are graphic items, which have one or more backing files. The f
 - `UBGraphicsSvgItem`
 - `UBGraphicsWidgetItem` with the derived class `UBGraphicsW3CWidgetItem`
 
-We introduce a common base class `UBMediaAssetItem` derived from `UBItem`. This base class defines an interface common to these classes containing a pure virtual function `mediaAssets()`, which must be implemented by all derived classes, and a function `setMediaAssets()`, which can optionally be implemented by a derived class. These functions provide a common way how items know and inform about their media assets.
+We introduce a common base class `UBMediaAssetItem`, which is derived from `UBItem`. This base class defines a common interface for these classes containing the pure virtual function `mediaAssets()`, which  all derived classes must implement, as well as the optional function `setMediaAssets()`, which can optionally be implemented by a derived class. These functions provide a consistent method for items to identify and communicate their media assets.
 
-A small change was necessary in `UBSvgSubsetAdaptor` so that a `UBGraphicsPixmapItem` always knows the underlying image file name.
+We made a small change to `UBSvgSubsetAdaptor` so that a `UBGraphicsPixmapItem` always knows the underlying image file name.
 
-We removed the function `clearSource()` from `UBItem` and all derived classes. Previously an item could delete the associated media asset files. We now want to reuse the same media asset file for several items. This requires to move the management of these files out of the items.
+We removed the `clearSource()` function from `UBItem` and all its derived classes. Previously an item could delete the associated media asset files. However, we now want to reuse the same media asset file for several items. This requires moving the management of these files out of the items.
 
-We changed `UBGraphicsScene::relativeDependencies()` to return a list of strings instead a list of URLs. Previously all invokers of this function converted the result to a string, so it seems to be more natural to already return a string here. This causes small changes in `UBBoardController`, `UBDocumentController` and `UBPersistenceManager`. This function is now also much easier, as we can simply use the `UBMediaAssetItem::mediaAssets()` function instead of the previous `switch` statement which had to distinguish the item types and handle each of them differently. 
+We changed `UBGraphicsScene::relativeDependencies()` to return a list of strings instead of a list of URLs. Since all invokers of this function previously converted the result to a string, it makes more sense to return a string here. This causes minor changes in `UBBoardController`, `UBDocumentController` and `UBPersistenceManager`. The new function is much simpler because we can use the `UBMediaAssetItem::mediaAssets()` function instead of the previous `switch` statement which had to distinguish and handle each item type differently.
 
-An additional function `UBGraphicsScene::mediaAssetItems()` was introduced to return the media asset items of a scene.
+We introduced an additional function `UBGraphicsScene::mediaAssetItems()` to return the media asset items of a scene.
 
 ## [refactor: single place to copy scenes](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/48d65d32bfc413c800dc980bc49e52a9372d165c)
 
-As already discussed in https://github.com/letsfindaway/OpenBoard/issues/198, OpenBoard has several different implementations for copying a scene, even with slightly different behavior. This commit harmonizes this and introduces one single implementation for copying a page within a document or between documents. In the end this commit deletes much more lines than it adds (123+/296-).
+As discussed previously in https://github.com/letsfindaway/OpenBoard/issues/198, there are several different implementations of copying a scene in OpenBoard, each with slightly different behavior. This commit unifies these implementations and introduces a single method for copying a page within or between documents. Ultimately, this commit deletes more lines than it adds (123+/296-).
 
-For this we extend `UBDocument::copyPage()` to handle all scene copying and use it everywhere.
+To accomplish this, we extend the `UBDocument::copyPage()` function to handle all scene copying and use it everywhere.
 
-When copying a scene, we keep the item UUIDs, as they only need to be unique within the scene. However we exchange the scene UUID. This is especially important when duplicating a scene to distinguish between the original scene and the copy. Note that the TOC uses the scene UUID to identify scenes and relies on their uniqueness.
+When copying a scene, we keep the item UUIDs because they only need to be unique within the scene. However we exchange the scene UUID. This is especially important when duplicating a scene, as it helps distinguish between the original scene and the copy. Note that the TOC uses the scene UUID to identify scenes and relies on their uniqueness.
 
 ## [performance: hash map for fast item lookup by uuid](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/1c173c04f53a4b64b833abd05e19b06e0e8be836)
 
-In some cases there is the need to lookup an item on a scene by its UUID. This was implemented in `UBGraphicsScene::itemForUuid()` as a loop over all items of the scene. Here we already had a comment which recommended to replace this by a map lookup. This commit implement this recommendation. The hash map and access function are now part of `UBCoreGraphicsScene`. Al all items are added or removed from a scene using functions of this class, this is the natural place to handle the map.
+In some cases, it is necessary to look up an item in a scene by its UUID. This has been implemented in `UBGraphicsScene::itemForUuid()` as a loop over all the scene's items. There was already a comment recommending replacing this with a map lookup. This commit implements that recommendation. The hash map and access function are now part of `UBCoreGraphicsScene`. Since all items are added or removed from a scene using functions of this class, map is naturally handled here.
 
-It is no longer necessary to store the item UUID additionally in a `QGraphicsItem` data attribute, so we removed this. It is also no longer necessary that each item implements its own, mostly identical copy of `setUuid()`. We now have one single implementation in `UBItem`.
+Therefore, it is no longer necessary to store the item UUID in an additional `QGraphicsItem` data attribute, so we removed it. Each item no longer needs to implement its own, mostly identical copy of `setUuid()`. There is now one single implementation in `UBItem`.
 
 Some usages to get the UUID in `UBSvgSubsetAdaptor` and `UBGraphicsScene` had to be adapted.
 
 ## [feat: asset based UUID for name of media asset files](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/5588fe657bac38d7a56d6fe0ecc68331365936f8)
 
-This commit implements an important feature to reuse media asset files for several items. The idea is to use SHA-1 based UUIDs for media asset file names. Such a UUID is not random, but derived from the file contents in a deterministic way. It still guarantees that UUIDs for different files are very likely to be different. We added a function `mediaAssetUuid()` to `UBMediaAssetItem` to calculate such UUIDs from arbitrary data.
+This commit implements an important feature that allows media asset files to be reused for several items. The idea is to use SHA-1-based UUIDs for the names of media asset files. Such a UUID is not random but rather derived from the file contents in a deterministic way. Nevertheless, it guarantees that UUIDs for different files will likely be different. We added the function `mediaAssetUuid()` to `UBMediaAssetItem` to calculate these UUIDs from arbitrary data.
 
-Using such UUIDs as file name, we can simply compare file names instead of file content to find out whether two files are identical.
+Using these UUIDs as file names allows us to compare file names instead of content to determine if two files are identical.
 
-It is now very important to separate the item UUID from the media asset UUID. Previously this was very often, but not always the same. This required some changes in `UBSvgSubsetAdaptor`, `UBBoardController` and `UBDocumentController`. When copying a media asset file in the `UBPersistenceManager` it is no longer an error if the target file already exists. This just indicates that some other item is already using the same media asset file and that we can simply reuse this file instead of copying it.
+It is now crucial to distinguish between the item UUID and the media asset UUID. Previously, these were often the same, but not always. This required changes to the `UBSvgSubsetAdaptor`, `UBBoardController` and `UBDocumentController`. When copying a media asset file in the `UBPersistenceManager` it is no longer an error if the target file already exists. This just indicates that another item is using the same media asset file, so we can reuse the file instead of copying it.
 
 ## [cleanup: remove UBForeignObjectsHandler](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/28977a733136847b28bd29c686ac7a246871dfef)
 
-We can now remove the `UBForeignObjectsHandler` as it is no longer used anywhere. We had to remove some `#include` statements and commented code, that's all.
+We can now remove the `UBForeignObjectsHandler` because it is no longer used anywhere. We only had to remove some `#include` statements and commented cod.
 
 ## [drop: CFF support](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/afec4e049e2caae5a9e7cde5eb5de1419428d594)
 
-The next thing we removed was support for the CFF file format. Export support was already disabled, and import support was broken. To avoid adapting such dead code during the following work we decided to remove these classes.
+Next, we removed was support for the CFF file format. Export support had already been disabled, and import support was broken. To avoid incorporating such obsolete code into our subsequent work, we decided to remove these classes.
 
-Also the related code in `UBDocumentManager` was removed.
+The related code in `UBDocumentManager` was also removed.
 
 ## [feat: add table-of-content (TOC)](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/fc3b326514bba6e72f9ee8b792bd56bf4a416cc4)
 
-Now again a more constructive and probably even the most important commit, adding the basics of a table-of-contents (TOC) to the code. There is a new class `UBToc` holding the data of the table-of-contents and a `UBTocSerializer` for loading and saving the TOC as JSON. An instance of `UBToc` is created and managed by `UBDocument`.
+Now again a more constructive - and arguably the most important - commit: adding the basics of a table of contents (TOC) to the code. A new class, `UBToc`, holds the TOC data, and a `UBTocSerializer` loads and saves the TOC as JSON. A `UBToc` instance is created and managed by `UBDocument`.
 
-For an in-depth discussion of the TOC see here: [Introducing an updated document format](https://github.com/letsfindaway/OpenBoard/wiki/Introducing-an-updated-document-format). For this commit it is most important to understand, that the page file names like `page000.svg` and the page number are now no longer directly related. Instead we use the TOC to lookup the page file name by page number. 
+For an in-depth discussion of the TOC see here: [Introducing an updated document format](https://github.com/letsfindaway/OpenBoard/wiki/Introducing-an-updated-document-format). The most important thing to understand about this commit is that the page file names like `page000.svg` and page numbers are now no longer directly related. Instead we use the TOC to look up the page file name by page number. 
 
-We now use the following naming:
+We now use the following naming convention:
 
-- The **page index** is the page number minus 1. So the first page has index 0 and so on.
+- The **page index** is the page number minus one. The first page has an index of 0 and so on.
 - The **page ID** is the number used in the file name.
 
-Previously both have been identical. Now a lookup in the TOC is necessary to translate a page index to a page ID. See also [here](https://github.com/letsfindaway/OpenBoard/wiki/Introducing-an-updated-document-format#page-index-and-page-id) for a deeper discussion.
+Previously, the page index and page ID were identical. Now, a lookup in the TOC is necessary to translate a page index to a page ID. See [here](https://github.com/letsfindaway/OpenBoard/wiki/Introducing-an-updated-document-format#page-index-and-page-id) for a deeper discussion.
 
 For the classes and their APIs this means:
 
-- `UBDocument` functions are always dealing with a **page index**.
-- `UBPersistenceManager` functions are always dealing with a `page ID`.
+- `UBDocument` functions always deal with a **page index**.
+- `UBPersistenceManager` functions always deal with a `page ID`.
 
-This commit therefore had to touch all places where the `UBPersistenceManager` was called. A corresponding function in the `UBDocument` had to be created which does the translation.
+Therefore, this commit had to touch all places where the `UBPersistenceManager` was called. A corresponding function in the `UBDocument` had to be created to perform the translation.
 
-On the other hand we could remove much code from `UBPersistenceManager` which was previously used to rename files when pages have been inserted, deleted or moved. These operations are now simple tasks in the TOC performed by `UBDocument`.
+Conversely, we could remove much of the code from the `UBPersistenceManager` that was previously used to rename files when pages were inserted, deleted, or moved. These operations are now simple tasks performed by the TOC in the `UBDocument`.
 
-To handle transition from documents without TOC to the new document format we also implemented a scanner in `UBDocument::scan()` which creates a TOC by scanning the document directory and the contained scenes. This scanner is further improved in later commits.
+To facilitate the transition from documents without TOC to the new document format we also implemented a scanner in the `UBDocument::scan()` function that creates a TOC by scanning the document directory and its contained scenes. This scanner will be further improved in later commits.
 
-To distinguish documents created or modified by previous versions of OpenBoard we updated the document version from 4.8.0 to 4.9.0. This also causes a warning dialog to be displayed to users of previous OpenBoard versions when they attempt to open a document version 4.9.0.
+To distinguish documents created or modified by previous versions of OpenBoard we updated the document version from 4.8.0 to 4.9.0. This update also causes a warning dialog to display to users of previous OpenBoard versions when they attempt to open a version 4.9.0 document.
 
 ## [refactor: switch pageCount to UBDocument](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/fe4fbf209721b66343fee929efe2b601ca357371)
 
-Now, when the TOC is in place, there is no need to store the document page count in `UBDocumentProxy` and to increment or decrement it when pages are added or removed. Instead, we can simply ask the TOC for the number of entries.
+Now, that the TOC is in place, there is no need to store the document page count in `UBDocumentProxy` or to increment or decrement it when pages are added or removed. Instead, we can simply ask the TOC for the number of entries.
 
-The `UBDocument` therefore gains importance over `UBDocumentProxy` in some places and we adapted sone function signatures to use this.
+Therefore, the importance of the `UBDocument` over the `UBDocumentProxy` increases in some places, and we adapted some function signatures to use this.
 
-So we can now use `UBDocument::pageCount()` instead of `UBDocumentProxy::pageCount()` and we removed the latter.
+We can now use `UBDocument::pageCount()` instead of `UBDocumentProxy::pageCount()` and have removed the latter.
 
-We also removed `UBPersistenceManager::sceneCount()`, which determined the number of pages by iterating over the files in the document directory. A similar task is now performed by  `UBDocument::scan()` when a document has to be converted.
+We also removed `UBPersistenceManager::sceneCount()`, which determined the number of pages by iterating over the files in the document directory. A similar task is now performed by  `UBDocument::scan()` when a document must be converted.
 
-Using a TOC made it more difficult to delete all scenes of a document when it was no longer used. Previously we just iterated over the file names starting from 0, but now the page ID might not be contiguous. We therefore changed the type of the scene cache container from `QHash` to `QMap` to guarantee that scenes are sorted by document in the cache. We can then easily identify the first and last entry in the cache and delete the affected entries.
+Using a TOC made deleting all scenes of a document more difficult when it was no longer used. Previously, we simply iterated over the file names starting from 0; however, the page IDs may no longer be contiguous. Therefore, we changed the type of the scene cache container from `QHash` to `QMap` to guarantee that scenes are sorted by document in the cache. This allows us to easily identify and delete the affected entries.
 
 ## [feat: improve handling of media asset UUIDs](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/8365eda96216a894d1df613433bc7c452b833a57)
 
-This commit improved handling of media asset UUIDs and can be seen as improvement of the commit introducing asset based UUIDs. It includes:
+This commit improves the handling of media asset UUIDs and is an improvement to the commit that introduced asset-based UUIDs. It includes:
 
-- Keep separate asset UUID for SVG items.
-- Rename `mediaAssetUuid()` to `createMediaAssetUuid()` to make clear that this is not an access function.
+- Keeping a separate asset UUID for SVG items.
+- Renaming the function `mediaAssetUuid()` to `createMediaAssetUuid()` clarifies that it is not an access function.
 - Make `setMediaAsset()` pure virtual and implement it in all derived
-  classes. No default implementation! Each derived class shall take care to handle this.
-- Add `UBMediaAssetItem::uuidFromPath()` to derive UUID from path.
-- Add `UBMediaAssetItem::mediaAssetUuid()` to get the asset UUID.
-- Allow to switch the renderer for `UBGraphicsPDFItem` when the underlying PDF file is renamed.
+  classes. There is no default implementation! Each derived class must handle this accordingly.
+- Add `UBMediaAssetItem::uuidFromPath()` to derive a UUID from a path.
+- Add `UBMediaAssetItem::mediaAssetUuid()` to retrieve the asset UUID.
+- Allow switching the renderer for `UBGraphicsPDFItem` when the underlying PDF file is renamed.
 
 ## [feat: fully convert document while scanning](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/17b029110773c6d5490bbc126739eb83b4cae09e)
 
-This commit makes document conversion during scanning complete. Asset files are copied when they get a new content based UUID. Unreferenced asset files can now be deleted at the end of the scanning process and when a document is closed.
+This commit completes document conversion during scanning. Asset files are copied when they receive a new content-based UUID. Unreferenced asset files can be deleted at the end of the scanning process and when a document is closed.
 
-We could remove some now obsolete functions from the `UBSceneCache` which have been used to shift or move scenes. 
+Some now obsolete functions that were used to shift or move scenes have been removed from the `UBSceneCache`.
 
 ## [feat: renumber pages on export](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/e0976c6b5b7c6681adc4e348edc5cbaf928863e7)
 
-To make document exchange between OpenBoard versions easier we added a function to renumber the page files in ascending order during export so that the document is backward compatible. This is now implemented both for UBZ and UBX exports.
+To facilitate document exchange between OpenBoard versions, we added a function that renumbers the page files in ascending order during export, ensuring backward compatibility. This is now implemented for both UBZ and UBX exports.
 
-We added a `UBPageMapper` which uses the TOC to convert the page file names to a contiguous sequence. At the same time, an updated TOC is created and also added to the export archive.
+We also added a `UBPageMapper`, which uses the TOC to convert the page file names to a contiguous sequence. At the same time, an updated TOC is created and also added to the export archive.
 
 ## [refactor: use QtConcurrent for UBBackgroundLoader](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/9a46e9a4a27d98f6ca6773f37af95cf5fa305bd0)
 
-This commit refactors `UBBackgroundLoader` to use the `QtConcurrent` framework as preparation for the plan to move document scanning to the background. `QtConcurrent::mapped()` provides the functions implemented in `UBBackgroundLoader` nearly out of the box and is much more flexible. E.g. it can easily use multiple threads, thus improving performance.
+This commit refactors `UBBackgroundLoader` to use the `QtConcurrent` framework in preparation for moving document scanning to the background. `QtConcurrent::mapped()` provides nearly all of the functions implemented in `UBBackgroundLoader` and is much more flexible. For example, it can easily use multiple threads, thus improving performance.
 
-## [perf: document scan in background](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/5aa3955f9c275d7cb020dcd6afe6be5d99cbe6b5)
+## [perf: document scan in background](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/07aa4c3c3564779b5f734e6941074d49b5b10580)
 
-This final commit now applies the `UBBackgroundLoader` to document scanning. This needed more work on the scanning process and the `UBBackgroundLoader`.
+This final commit now applies the `UBBackgroundLoader` to document scanning. More work was needed on both the scanning process and the `UBBackgroundLoader`.
 
-First of all we found, that it is not necessary to do a full scan when a document is selected in the Document mode. Instead it is sufficient to load the first few bytes of each scene to retrieve the scene UUID. This is necessary to identify a scene and to detect whether a scene file name was changed by a previous version of OpenBoard to update the TOC accordingly. Only with this information we're able to display the scene thumbnails in the correct order. This scan is performed in `UBDocument::scan()`.
+First, we found that a full scan is unnecessary when a document is selected in Document mode. It is sufficient to load the first few bytes of each scene to retrieve the scene UUID. This information is necessary to identify a scene and detect if a scene file name has been changed by a previous version of OpenBoard, so that the table of contents (TOC) can be updated accordingly. Only with this information can we display the scene thumbnails in the correct order. This scan is performed in `UBDocument::scan()`.
 
-In a second phase we scan the scenes for media asset items and the associated media asset files. This requires loading each scene. But this process can be deferred until a document is opened. Even then, it can be performed in background and can be interrupted at any point. This scan is performed in `UBDocument::scanAssets()`.
+In a second phase, we scan the scenes for media asset items and their associated files. This requires loading each scene. However, this process can be deferred until a document is opened. Even then, the process can be performed in the background and interrupted at any time. This scan is performed in `UBDocument::scanAssets()`.
 
-For the latter we had to extend the `UBBackgroundLoader` to allow throttling even if the results are processed in background. A detailled description of the problem and the chosen solution can be found in [Background loading](https://github.com/letsfindaway/OpenBoard/wiki/Background-loading).
+To accomplish this, we had to extend the `UBBackgroundLoader` to allow throttling, even though the results are processed in the background. A detailed description of the problem and the chosen solution can be found in [Background loading](https://github.com/letsfindaway/OpenBoard/wiki/Background-loading).
