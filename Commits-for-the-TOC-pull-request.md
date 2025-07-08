@@ -142,7 +142,7 @@ The procedure is as follows:
 - `prepareSceneLoading()` returns an opaque handle if the scene needs to be loaded (i.e. if it is not already in the cache). This handle is actually a shared pointer to the `SceneCacheEntry` managing the loading process. Since this entry was not added to the cache, we must keep it alive by storing the handle in a set.
 - If the background loader does however not return a result or if the scene is already in the cache, then we trigger the delivery of the next result by calling `resultProcessed()`.
 - The loading process in the `SceneCacheEntry` is mainly controlled in `startLoading()`. A timer is started here, which performs stepwise loading of the scene on the main thread without blocking user interactions.
-Once the scene is loaded, we call `UBGraphicsScene::loadingCompleted()`, which in turn informs the document by calling `UBDocument::sceleLoaded()`, passing a pointer to the scene and the aforementioned opaque handle.
+- Once the scene is loaded, we call `UBGraphicsScene::loadingCompleted()`, which in turn informs the document by calling `UBDocument::sceleLoaded()`, passing a pointer to the scene and the aforementioned opaque handle.
 - Here, we remove the handle from the set again, which releases and deletes the `SceneCacheEntry`.
 - After that, the scene is scanned for media asset items.
 - If an item uses a media asset UUID that is not SHA-1 based (UUIDv5), then we calculate a new UUID and replace it. The media asset file is copied if necessary.
