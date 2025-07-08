@@ -131,3 +131,20 @@ First, we found that a full scan is unnecessary when a document is selected in D
 In a second phase, we scan the scenes for media asset items and their associated files. This requires loading each scene. However, this process can be deferred until a document is opened. Even then, the process can be performed in the background and interrupted at any time. This scan is performed in `UBDocument::scanAssets()`.
 
 To accomplish this, we had to extend the `UBBackgroundLoader` to allow throttling, even though the results are processed in the background. A detailed description of the problem and the chosen solution can be found in [Background loading](https://github.com/letsfindaway/OpenBoard/wiki/Background-loading).
+
+The procedure is as follows:
+
+- When a document is opened in Board mode, the `UBDocumentController` calls `UBDocument::scanAssets()`.
+- Here, we first ensure that the initial scan is complete and that all scene UUIDs have been identified. The first pass also removes asset information from scenes that were manipulated by an earlier version of OpenBoard. Assets may have changed, causing the associated TOC entry to become inaccurate.
+- Next, we assemble a list of all pages with missing asset information.
+- If this list is not empty, we start a background loader for it.
+- When the background loader delivers a result, we use it to ask the `UBPersistenceManager` to prepare to load that scene without adding it to the cache.
+- `prepareSceneLoading()` returns an opaque handle if the scene needs to be loaded (i.e. if it is not already in the cache). This handle is actually a shared pointer to the `SceneCacheEntry` managing the loading process. Since this entry was not added to the cache, we must keep it alive by storing the handle in a set.
+- If the background loader does however not return a result or if the scene is already in the cache, then we trigger the delivery of the next result by calling `resultProcessed()`.
+- The loading process in the `SceneCacheEntry` is mainly controlled in `startLoading()`. A timer is started here, which performs stepwise loading of the scene on the main thread without blocking user interactions.
+Once the scene is loaded, we call `UBGraphicsScene::loadingCompleted()`, which in turn informs the document by calling `UBDocument::sceleLoaded()`, passing a pointer to the scene and the aforementioned opaque handle.
+- Here, we remove the handle from the set again, which releases and deletes the `SceneCacheEntry`.
+- After that, the scene is scanned for media asset items.
+- If an item uses a media asset UUID that is not SHA-1 based (UUIDv5), then we calculate a new UUID and replace it. The media asset file is copied if necessary.
+- If the scene was modified by this process, we save it.
+- Finally, we trigger the delivery of the next result by calling `resultProcessed()`.
