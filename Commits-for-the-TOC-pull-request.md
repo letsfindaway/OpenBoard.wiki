@@ -1,6 +1,6 @@
 The table-of-contents pull request is a significant undertaking consisting of 13 commits that add or change 2,390 lines of code and affect 102 files. This documentation will describe the work done in each commit.
 
-## [refactor: let items know their media assets](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/b90a49c949e7f3dc4ec95fa66b660df6a6fdfafa)
+## [refactor: let items know their media assets](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/237789e48bad972614dafc7f9750054f52ab3a8a)
 
 Currently, the graphics items do not know the relative dependencies to the media asset files. Instead, the scene has functions that derive that information depending on the item type. This commit moves the knowledge about media asset files to the items themselves, making media asset management much easier.
 
@@ -22,7 +22,7 @@ We changed `UBGraphicsScene::relativeDependencies()` to return a list of strings
 
 We introduced an additional function `UBGraphicsScene::mediaAssetItems()` to return the media asset items of a scene.
 
-## [refactor: single place to copy scenes](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/48d65d32bfc413c800dc980bc49e52a9372d165c)
+## [refactor: single place to copy scenes](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/1e26bdc31ca43c0bb9ff29953486a723f9781a65)
 
 As discussed previously in https://github.com/letsfindaway/OpenBoard/issues/198, there are several different implementations of copying a scene in OpenBoard, each with slightly different behavior. This commit unifies these implementations and introduces a single method for copying a page within or between documents. Ultimately, this commit deletes more lines than it adds (123+/296-).
 
@@ -30,7 +30,7 @@ To accomplish this, we extend the `UBDocument::copyPage()` function to handle al
 
 When copying a scene, we keep the item UUIDs because they only need to be unique within the scene. However we exchange the scene UUID. This is especially important when duplicating a scene, as it helps distinguish between the original scene and the copy. Note that the TOC uses the scene UUID to identify scenes and relies on their uniqueness.
 
-## [performance: hash map for fast item lookup by uuid](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/1c173c04f53a4b64b833abd05e19b06e0e8be836)
+## [performance: hash map for fast item lookup by uuid](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/3c9e26b7167415d3458a7e9e5a525052caf5bff1)
 
 In some cases, it is necessary to look up an item in a scene by its UUID. This has been implemented in `UBGraphicsScene::itemForUuid()` as a loop over all the scene's items. There was already a comment recommending replacing this with a map lookup. This commit implements that recommendation. The hash map and access function are now part of `UBCoreGraphicsScene`. Since all items are added or removed from a scene using functions of this class, map is naturally handled here.
 
@@ -38,7 +38,7 @@ Therefore, it is no longer necessary to store the item UUID in an additional `QG
 
 Some usages to get the UUID in `UBSvgSubsetAdaptor` and `UBGraphicsScene` had to be adapted.
 
-## [feat: asset based UUID for name of media asset files](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/5588fe657bac38d7a56d6fe0ecc68331365936f8)
+## [feat: asset based UUID for name of media asset files](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/2324ba7138c0701c243310a9dd3bb5309ac10710)
 
 This commit implements an important feature that allows media asset files to be reused for several items. The idea is to use SHA-1-based UUIDs for the names of media asset files. Such a UUID is not random but rather derived from the file contents in a deterministic way. Nevertheless, it guarantees that UUIDs for different files will likely be different. We added the function `mediaAssetUuid()` to `UBMediaAssetItem` to calculate these UUIDs from arbitrary data.
 
@@ -46,17 +46,17 @@ Using these UUIDs as file names allows us to compare file names instead of conte
 
 It is now crucial to distinguish between the item UUID and the media asset UUID. Previously, these were often the same, but not always. This required changes to the `UBSvgSubsetAdaptor`, `UBBoardController` and `UBDocumentController`. When copying a media asset file in the `UBPersistenceManager` it is no longer an error if the target file already exists. This just indicates that another item is using the same media asset file, so we can reuse the file instead of copying it.
 
-## [cleanup: remove UBForeignObjectsHandler](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/28977a733136847b28bd29c686ac7a246871dfef)
+## [cleanup: remove UBForeignObjectsHandler](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/614629a0db689a66f72a38f15f82b1bc67a56f78)
 
 We can now remove the `UBForeignObjectsHandler` because it is no longer used anywhere. We only had to remove some `#include` statements and commented cod.
 
-## [drop: CFF support](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/afec4e049e2caae5a9e7cde5eb5de1419428d594)
+## [drop: CFF support](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/01ddb53d228ff939c1c1bbb2e66d1ee7dbf55de6)
 
 Next, we removed was support for the CFF file format. Export support had already been disabled, and import support was broken. To avoid incorporating such obsolete code into our subsequent work, we decided to remove these classes.
 
 The related code in `UBDocumentManager` was also removed.
 
-## [feat: add table-of-content (TOC)](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/fc3b326514bba6e72f9ee8b792bd56bf4a416cc4)
+## [feat: add table-of-content (TOC)](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/b568c27cd916818a0080e44077760de00e8f7f06)
 
 Now again a more constructive - and arguably the most important - commit: adding the basics of a table of contents (TOC) to the code. A new class, `UBToc`, holds the TOC data, and a `UBTocSerializer` loads and saves the TOC as JSON. A `UBToc` instance is created and managed by `UBDocument`.
 
@@ -82,7 +82,7 @@ To facilitate the transition from documents without TOC to the new document form
 
 To distinguish documents created or modified by previous versions of OpenBoard we updated the document version from 4.8.0 to 4.9.0. This update also causes a warning dialog to display to users of previous OpenBoard versions when they attempt to open a version 4.9.0 document.
 
-## [refactor: switch pageCount to UBDocument](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/fe4fbf209721b66343fee929efe2b601ca357371)
+## [refactor: switch pageCount to UBDocument](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/ca7d7f449afc9f701fde856ecf73fdb771ce5d40)
 
 Now, that the TOC is in place, there is no need to store the document page count in `UBDocumentProxy` or to increment or decrement it when pages are added or removed. Instead, we can simply ask the TOC for the number of entries.
 
@@ -94,7 +94,7 @@ We also removed `UBPersistenceManager::sceneCount()`, which determined the numbe
 
 Using a TOC made deleting all scenes of a document more difficult when it was no longer used. Previously, we simply iterated over the file names starting from 0; however, the page IDs may no longer be contiguous. Therefore, we changed the type of the scene cache container from `QHash` to `QMap` to guarantee that scenes are sorted by document in the cache. This allows us to easily identify and delete the affected entries.
 
-## [feat: improve handling of media asset UUIDs](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/8365eda96216a894d1df613433bc7c452b833a57)
+## [feat: improve handling of media asset UUIDs](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/56bc7d20bfb085498de22d4de4474fe82b28805c)
 
 This commit improves the handling of media asset UUIDs and is an improvement to the commit that introduced asset-based UUIDs. It includes:
 
@@ -106,23 +106,23 @@ This commit improves the handling of media asset UUIDs and is an improvement to 
 - Add `UBMediaAssetItem::mediaAssetUuid()` to retrieve the asset UUID.
 - Allow switching the renderer for `UBGraphicsPDFItem` when the underlying PDF file is renamed.
 
-## [feat: fully convert document while scanning](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/17b029110773c6d5490bbc126739eb83b4cae09e)
+## [feat: fully convert document while scanning](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/552d16348d3a76e639447282c457ed69ac77fd56)
 
 This commit completes document conversion during scanning. Asset files are copied when they receive a new content-based UUID. Unreferenced asset files can be deleted at the end of the scanning process and when a document is closed.
 
 Some now obsolete functions that were used to shift or move scenes have been removed from the `UBSceneCache`.
 
-## [feat: renumber pages on export](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/e0976c6b5b7c6681adc4e348edc5cbaf928863e7)
+## [feat: renumber pages on export](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/95f20025829c46bf62fafb3065c299a9ca268111)
 
 To facilitate document exchange between OpenBoard versions, we added a function that renumbers the page files in ascending order during export, ensuring backward compatibility. This is now implemented for both UBZ and UBX exports.
 
 We also added a `UBPageMapper`, which uses the TOC to convert the page file names to a contiguous sequence. At the same time, an updated TOC is created and also added to the export archive.
 
-## [refactor: use QtConcurrent for UBBackgroundLoader](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/9a46e9a4a27d98f6ca6773f37af95cf5fa305bd0)
+## [refactor: use QtConcurrent for UBBackgroundLoader](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/0a04f2839849e75d70a79d52da731fe15453752c)
 
 This commit refactors `UBBackgroundLoader` to use the `QtConcurrent` framework in preparation for moving document scanning to the background. `QtConcurrent::mapped()` provides nearly all of the functions implemented in `UBBackgroundLoader` and is much more flexible. For example, it can easily use multiple threads, thus improving performance.
 
-## [perf: document scan in background](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/07aa4c3c3564779b5f734e6941074d49b5b10580)
+## [perf: document scan in background](https://github.com/OpenBoard-org/OpenBoard/pull/1268/commits/2526c6ae153495e929a2770316c121ab4a9d13eb)
 
 This final commit now applies the `UBBackgroundLoader` to document scanning. More work was needed on both the scanning process and the `UBBackgroundLoader`.
 
