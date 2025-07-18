@@ -32,6 +32,8 @@ But my first tests revealed other problems:
 - Sometimes we get a response from the `SelectSources` call, sometimes we don't. FlameShot already has a comment on that (_Hahaha, ist true und geht nicht_). Have to work on that - or try some workarounds.<br>
 **Edit** Problem was that the responses arrived faster than we could connect to the DBus to listen for them. Solution is to connect to the DBus and listen for the response before we make the call. This is possible as we can anticipate the path of the response.
 
+We can then use the pipewire API to get the data from that stream and to create images from the frames. These images can then be displayed on the Display screen just as images taken by the `grab()` function. The same mechanism can be used for podcast recording.
+
 ## Portal implementations
 
 As already stated above, the XDG Desktop Portal is just a thin layer which relies on implementations provided by the individual desktop environments. When looking at the bug trackers of both Gnome and KDE it seems that there are sill many unresolved problems.
@@ -46,4 +48,3 @@ In general we have to state that using the XDG Desktop Portal may involve user i
 - We can remove functions from OpenBoard which require these things. This would especially be screen mirroring in Desktop mode and the Podcast function.
 - We should further investigate what "persistence" means for such a selection. The documentation is not clear about that. At least it can be for one session, so the user only has to do that once after OpenBoard was started.<br>
 **Edit** In a screencast session we get a token which can be used in the next session to skip the dialog providing the screen configuration has not changed. I think this provides a good enough user experience.
-- We should shift from `ffmpeg` to `GStreamer` for the podcast feature. We already have to use `GStreamer` for Desktop mode screen mirroring, so it is logical to use that for podcast, too. And in fact, a `UBGstVideoEncoder` is much less code than the current `UBFFmpegVideoEncoder`, as `GStreamer` provides a slightly higher level API, but still with full control over the encoding process.
