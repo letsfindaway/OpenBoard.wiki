@@ -1,6 +1,6 @@
 At some point in time, X11 will no longer be maintained and will vanish from the Linux distributions. OpenBoard must be prepared for this.
 
-There are however several issues people have created which use OpenBoard on Wayland. Problems range from crashes to the inability to create snapshots. Here I want to collect some problematic topics related to the way how Wayland operates, mainly for screenshots, screen mirroring and screen recording.
+There are however several issues people have created which use OpenBoard on Wayland. Problems range from crashes to the inability to position windows or to create snapshots. Here I want to collect some problematic topics related to the way how Wayland operates, mainly for screenshots, screen mirroring and screen recording.
 
 ## Screenshots
 
@@ -33,6 +33,17 @@ But my first tests revealed other problems:
 **Edit** Problem was that the responses arrived faster than we could connect to the DBus to listen for them. Solution is to connect to the DBus and listen for the response before we make the call. This is possible as we can anticipate the path of the response.
 
 We can then use the pipewire API to get the data from that stream and to create images from the frames. These images can then be displayed on the Display screen just as images taken by the `grab()` function. The same mechanism can be used for podcast recording.
+
+## Window positioning
+
+It is essential for OpenBoard to have control over window positions. However with Wayland, the compositor has the ultimate control over window positions. This means that you cannot move a top-level window to an arbitrary screen or position.
+
+The only workaround I found so far is as follows:
+
+- It seems that Wayland at least takes the choice of the screen for a full-screen window into account. This helps for most of OpenBoard's use cases.
+- When we later convert a full-screen window to a normal window, then this stays on the same screen. We can use this to position the screen labels for screen configuration in the preferences dialog.
+
+These findings are for KDE KWin-wayland and have to be checked for any other compositor.
 
 ## Portal implementations
 
