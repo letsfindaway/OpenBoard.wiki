@@ -45,6 +45,12 @@ The only workaround I found so far is as follows:
 
 These findings are for KDE KWin-wayland and have to be checked for any other compositor.
 
+## Stay on top
+
+With Wayland it is not possible to create a window which always stays on top of all other windows. This is however important for Desktop mode, where the desktop palette should always stay visible.
+
+For KDE there is a workaround: even if the program itself cannot create such a window it is possible to instruct `kwin` to keep a window always above all others using a KWin script. The solution for KDE is therefore to provide such a script and to execute it after switching to Desktop mode.
+
 ## Portal implementations
 
 As already stated above, the XDG Desktop Portal is just a thin layer which relies on implementations provided by the individual desktop environments. When looking at the bug trackers of both Gnome and KDE it seems that there are sill many unresolved problems.
