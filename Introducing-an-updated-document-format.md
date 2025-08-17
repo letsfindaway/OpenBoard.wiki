@@ -151,11 +151,12 @@ Support for the CFF file format has been removed from OpenBoard. It was broken a
 ## Implementation
 
 This section provides additional implementation details to help developers understand the code structure.
-### UBToc and the role of UBDocument and UBPersistenceManager
 
-The table of contents is stored in a small class `UBToc`. This class provides read and write access to the entries, as well as the ability to load and save the table of contents to disk using the associated class, `UBTocSerializer`. `UBToc` and `UBTocSerializer` have been designed so that page properties added in the future can be read and written and will not be lost if they are edited by a previous version of OpenBoard.
+### UBDocumentToc and the role of UBDocument and UBPersistenceManager
 
-A `UBDocument` owns an instance of `UBToc`. When a `UBDocument` is created, the associated `UBToc` instance is also created and, if possible, loaded from disk. All functions of the `UBDocument` use the page index as a parameter when accessing a specific page of the document. These functions use the TOC to translate the page index to a page ID before accessing the `UBPersistenceManager`.
+The table of contents is stored in a small class `UBDocumentToc`. This class provides read and write access to the entries, as well as the ability to load and save the table of contents to disk using the associated class, `UBTocSerializer`. `UBDocumentToc` and `UBTocSerializer` have been designed so that page properties added in the future can be read and written and will not be lost if they are edited by a previous version of OpenBoard.
+
+A `UBDocument` owns an instance of `UBDocumentToc`. When a `UBDocument` is created, the associated `UBDocumentToc` instance is also created and, if possible, loaded from disk. All functions of the `UBDocument` use the page index as a parameter when accessing a specific page of the document. These functions use the TOC to translate the page index to a page ID before accessing the `UBPersistenceManager`.
 
 All functions of the `UBPersistenceManager` that refer to a specific page of a document, now use the page ID to identify the page. The page ID is directly related to the file name of the page files (SVG and thumbnail). These functions are now solely called by the `UBDocument`. Any other code that accesses a specific page only uses the functions of `UBDocument` that take a page index as parameter.
 
