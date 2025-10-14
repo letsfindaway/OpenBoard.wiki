@@ -137,10 +137,18 @@ This cleanup only occurs after a scan or when the document is closed, i.e., when
 
 ### Asset UUID and item UUID
 
-Not only does the asset have a UUID, but the item representing the asset on a page also has its own UUID. Previously, these UUIDs were mostly the same. Now, however, we clearly distinguish between the two.
+Web widgets differ from other media assets in that:
 
-- Each item needs a unique item UUID, regardless of the asset it uses.
-- However, multiple items may refer to the same asset using the asset UUID.
+- They don't consist of a single file, but rather a collection of files in a directory.
+- They can be updated, i.e., their content can be changed.
+
+Therefore, we use a slightly different approach for the asset UUID.
+
+- Widget applications and interactivities have a unique ID. We create a UUIDv5 based on the widget ID.
+- Web widgets created from a whole webpage now use the webpage's URL as the widget ID. We create the UUIDv5 based on that URL.
+- For web widgets created from an oEmbed code snippet or an `iframe`, we create the asset UUID based on the snippet's content. We use a URN in the format "urn:uuid:xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" for the widget ID.
+
+Note that the widget ID, and therefore the asset UUID, will not change for applications and interactivities, even if the widget is updated to a new version.
 
 ## Other changes
 
