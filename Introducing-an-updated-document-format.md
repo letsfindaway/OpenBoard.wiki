@@ -8,7 +8,7 @@ The following sections describe the basic idea, compatibility considerations and
 
 ## Basic idea
 
-In versions of OpenBoard up to 1.7.4, the pages in a document are stored as a collection of files called `page<nnn>.svg`, where `<nnn>` is a sequential number starting from `000` and counting upwards. When pages are added, removed or moved, the sequential numbering is always maintained. This can result in a large number of renaming operations, especially for large documents.
+In versions of OpenBoard up to 1.7.5, the pages in a document are stored as a collection of files called `page<nnn>.svg`, where `<nnn>` is a sequential number starting from `000` and counting upwards. When pages are added, removed or moved, the sequential numbering is always maintained. This can result in a large number of renaming operations, especially for large documents.
 
 The new idea is to add a table of contents that stores the filename of each page. Reordering pages simply involves reordering the table of contents (TOC) entries. Similarly, adding or removing a page from the middle of a document simply adds or removes the corresponding TOC entry. Maintaining sequential page numbering is no longer necessary.
 
