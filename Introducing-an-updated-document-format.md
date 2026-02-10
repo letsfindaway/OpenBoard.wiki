@@ -1,4 +1,4 @@
-OpenBoard 1.7.5 introduces an updated document format that includes a Table of Contents (TOC). This feature offers many benefits:
+OpenBoard 1.8.0 introduces an updated document format that includes a Table of Contents (TOC). This feature offers many benefits:
 
 - Improved performance when adding, moving, or deleting pages from large documents, even on low-throughput network storage.
 - Reduced storage consumption by avoiding duplicate media files, such as images, videos, and audio files.
