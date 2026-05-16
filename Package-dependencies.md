@@ -50,6 +50,7 @@ zypper install ffmpeg-4-libavdevice-devel # or ffmpeg-6-libavdevice-devel
 zypper install libopenssl-1_1-devel # or libopenssl-3-devel
 zypper install libpoppler-devel
 zypper install quazip-devel # or quazip-qt6-devel (depending of Qt version)
+zypper install pipewire-devel # starting with OpenBoard 1.8.0
 ```
 
 ## Ubuntu, Debian
@@ -101,6 +102,7 @@ apt install libavfilter-dev
 apt install libssl-dev
 apt install libpoppler-dev libpoppler-cpp-dev libpoppler-qt5-dev libpoppler-private-dev
 apt install libquazip5-dev # or libquazip1-qt6-dev (depending of Qt version)
+apt install libpipewire-0.3-dev # starting with OpenBoard 1.8.0
 ```
 
 **Note:** For Debian Testing it might be necessary to add `t64` to the Qt packages for network, print support and xml.
