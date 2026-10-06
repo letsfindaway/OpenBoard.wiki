@@ -22,7 +22,7 @@ What happens if I open a document that was created or edited in OpenBoard 1.8.0 
 
 ### Table-of-contents
 
-OpenBoard 1.7.7 contains a document converter, which can read and process the TOC created in OpenBoard 1.8.0. It can then save the document in the previous format without TOC. This converter is only available in OpenBoard 1.7.7, not in any earlier versions.
+OpenBoard 1.7.7 contains a document converter, which can read and process the TOC created in OpenBoard 1.8.0. It can then save the document in the previous format without TOC. This converter is only available in OpenBoard 1.7.7, not in any earlier versions. See https://github.com/OpenBoard-org/OpenBoard/pull/1443.
 
 So besides a dialog asking the user if they would like to do this conversion, there is no issue arising from the TOC.
 
