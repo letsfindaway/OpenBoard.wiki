@@ -10,7 +10,7 @@ To speed-up page operations on large documents (inserting, removing and reorderi
 
 ### Flexible background patterns
 
-OpenBoard 1.8.0 adds a variety of new background patters. The pattern descriptions are added to the pages of the document. Only lined or checkered backgrounds can be processed by previous versions of OpenBoard.
+OpenBoard 1.8.0 adds a variety of new background patters. The pattern descriptions are added to the pages of the document. Only lined or checkered backgrounds can be processed by previous versions of OpenBoard. See also [Flexible background patterns](https://github.com/letsfindaway/OpenBoard/wiki/Flexible-background-patterns).
 
 ### Editable shapes
 
