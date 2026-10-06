@@ -6,7 +6,7 @@ The following features of OpenBoard 1.8.0 affect the document format and therefo
 
 ### Table-of-contents
 
-To speed-up page operations on large documents (inserting, removing and reordering pages), OpenBoard 1.8.0 adds a table-of-contents (TOC) to the documents. See (Introducing an updated document format)[https://github.com/letsfindaway/OpenBoard/wiki/Introducing-an-updated-document-format] for details.
+To speed-up page operations on large documents (inserting, removing and reordering pages), OpenBoard 1.8.0 adds a table-of-contents (TOC) to the documents. See [Introducing an updated document format](https://github.com/letsfindaway/OpenBoard/wiki/Introducing-an-updated-document-format) for details.
 
 ### Flexible background patterns
 
