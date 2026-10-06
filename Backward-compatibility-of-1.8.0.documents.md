@@ -14,7 +14,7 @@ OpenBoard 1.8.0 adds a variety of new background patters. The pattern descriptio
 
 ### Editable shapes
 
-OpenBoard 1.8.0 provides a set of editable shapes for lines, rectangle, square, circle, ellipse and freehand or regular polygons. These shapes use extensions to the document format.
+OpenBoard 1.8.0 provides a set of editable shapes for lines, rectangle, square, circle, ellipse and freehand or regular polygons. These shapes use extensions to the page SVG format.
 
 ## Backward compatibility
 
